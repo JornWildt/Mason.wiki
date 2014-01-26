@@ -139,3 +139,24 @@ TO BE DONE
 ## Actions
 
 TO BE DONE
+
+## Error handling
+
+Mason reserves the element @error for error information:
+
+```json
+"@error": {
+  "@id": "b2613385-a3b2-47b7-b336-a85ac405bc66",
+  "@message": "There was a problem with one or more input values.",
+  "@code": "INVALIDINPUT",
+  "@messages": [
+    "title should not be null, and empty string or consists only of white-space characters..\r\nParameternavn: title"
+  ]
+}
+```
+
+The `@id` value is a unique value (for instance a GUID) identifying this exact error. This can help locating the corresponding entries in logfiles. The `@message` value is an error message appropriate for displaying to the end users. Further messages for the end user can be listed in the `@messages`array.
+
+Error elements may also contain links and detailed information to the client developers.
+
+See http://soabits.blogspot.dk/2013/05/error-handling-considerations-and-best.html for some background on these choices.
