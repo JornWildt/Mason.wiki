@@ -1,0 +1,141 @@
+The simplest possible Mason document is a JSON object with nothing but raw API data. Such a document is indistinguishable from a plain JSON object API response except for the HTTP header Content-Type which should be set to application/vnd.mason+json:
+
+```json
+200 OK
+Content-Type:  application/vnd.mason+json
+
+{
+  // Classic API data
+  "ID": 1,
+  "Title": "Program crashes when pressing ctrl-p",
+  "Description": "I pressed ctrl-p and, boom, it crashed.",
+  "Severity": 5
+}
+```
+
+## The @meta element
+
+The simplest Mason element is probably the @meta element which conveys information to the client developers (and only them, not the end users!). The @meta element has a @title and a @description property for the purpose of describing the response to the client developers:
+
+```json
+{
+  // Classic API data
+  "ID": 1,
+  "Title": "Program crashes when pressing ctrl-p",
+  "Description": "I pressed ctrl-p and, boom, it crashed.",
+  "Severity": 5,
+
+  // Additional Mason data
+  "@meta": {
+    "@title": "Issue",
+    "@description": "This resource represents a single issue with its data and related actions."
+  }
+}
+```
+
+The @meta element may even contain links for the client developers - for instance to online documentation.
+
+## Links
+
+The most well known hypermedia element is probably the link which represents a relationship between the current resource and another resource. The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link. In Mason we group all links in a single JSON object and uses the link relationship type as the indexer:
+
+```json
+{
+  // Classic API data
+  "ID": 1,
+  "Title": "Program crashes when pressing ctrl-p",
+  "Description": "I pressed ctrl-p and, boom, it crashed.",
+  "Severity": 5,
+
+  // Mason meta data
+  "@meta": {
+    "@title": "Issue",
+    "@description": "This resource represents a single issue with its data and related actions."
+  },
+
+  // Links
+  "@links": {
+    "self": {
+      "href": "http://issue-tracker.org/mason-demo/issues/1"
+    },
+    "up": {
+      "href": "http://issue-tracker.org/mason-demo/projects/1",
+      "title": "Containing project"
+  }
+}
+```
+
+Each entry in the @links object holds only one link. If more (alternative) links are available for the same link relationship then these can be added as an array of link objects in the property "alt" of the original link object:
+
+```json
+"@links": {
+  // Primary link for "contact"
+  "contact": {
+    "href": "...",
+    "title": "Contact information",
+    "type": "application/vnd.mason+json",
+
+    // Alternate links for "contact"
+    "alt": [
+      {
+        href: "...",
+        "title": "Contact information (in vCard)",
+        "type": "text/vcard"
+      }
+    ]
+  }
+}
+```
+
+The use of the "alt" property is an attempt to solve one of the debatable features of [HAL](http://tools.ietf.org/html/draft-kelly-json-hal-06): links as either arrays or single objects. In HAL it is possible to represent links as either an array of links or a single link object. This has caused some debate because the client has to check for the type of the link element at runtime. With Mason's approach the client can safely decode links as objects, always, and if it is interested in alternate types of the link then it can check the "alt" property.
+
+## Minimised responses
+
+Some of the Mason elements are only needed for client developers exploring the API - for instance the @meta element and "title" property of links. These elements can be removed by the server at runtime to reduce the size of the payload and thus save some bandwith.
+
+The recommended way of instructing the server to return a minimal response is to pass the value "representation=minimal" in the "Prefer" header.
+
+## Namespaces and curies
+
+Link relations are either simple well known names registered in the IANA link relation registry - or a URI (see http://tools.ietf.org/search/rfc5988#section-4.2). The use of URIs for additional link relations can cause some confusion because a link may have two URIs in it (the link relation and the target URI). To improve human readability of the format (and reduce the payload slightly) Mason introduces the concept of namespaces:
+
+```json
+"@namespaces": {
+  "is": {
+    "name": "http://issue-tracker-reltypes.org/rels#"
+  }
+}
+```
+
+A namespace declaration couples a prefix ("is" in the above example) with a URI. This prefix can then be used in link relations followed by a colon and a "reference" to create a so called Curie (see http://www.w3.org/TR/2009/CR-curie-20090116/):
+
+```json
+{
+  "@namespaces": {
+    "is": {
+      "name": "http://issue-tracker-reltypes.org/rels#"
+    }
+  },
+
+  // Links
+  "@links": {
+    "is:attachments": {
+      "href": "...",
+      "title": "List of attachments"
+    },
+    "up": {
+      "href": "...",
+      "title": "Containing project"
+  }
+}
+```
+
+Curies are resolved to URIs by concatenation of the expanded URI and the reference.
+
+## Link templates
+
+TO BE DONE
+
+## Actions
+
+TO BE DONE
