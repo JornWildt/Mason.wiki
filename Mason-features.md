@@ -173,14 +173,14 @@ There are four different kinds of actions:
 
 - Empty (void) actions with no payload - often used together with the DELETE HTTP method.
 - JSON actions for sending application/json data.
-- JSON+Files actions for sending both JSON data and files in one request.
+- JSON+Files actions for sending both JSON data and files in one request (using multipart/form-data).
 - Binary actions for sending any kind of data.
 
-Each action can link to an external (or maybe internal) JSON schema for definition of the action content. It can also supply a template with default values for the request. Both of these are useful for a generic client which may use them to generate a UI for exploring the service by client developers. These features are optional and can be removed in minimal responses.
+Each action can link to an external (or perhaps internal) JSON schema for definition of the action payload. It can also supply a template with default values for the request. Both of these are useful for a generic client which may use them to generate a UI for exploring the service by client developers. These features are optional and can be removed in minimal responses.
 
-Some formats, like for instance HAL, do not have actions and rely on links only for describing targets of actions. This is in many cases enough for machine-to-machine communication where the client is hard coded with the knowledge of how to interact with such action URLs. The addition of actions does complicate matters slightly for clients, but in M2M scenarios there are not much difference between links and actions: all the client has to do extra is to assign the HTTP method dynamically and check for the action type.
+Some formats, like for instance HAL, do not have actions and rely on links for describing targets of actions. This is in many cases enough for machine-to-machine communication where the client is hard coded with the knowledge of how to interact with such action URLs. The addition of actions does complicate matters slightly for clients, but in M2M scenarios there are though not much difference between links and actions: all the client has to do extra is to assign the HTTP method dynamically and check for the action type.
 
-The use of actions in M2M scenarios takes away the technical coupling between the server and client. All the client needs to know is its payload and how it is encoded in JSON (shared knowledge between server and client) - the rest is discovered at runtime by decoding the actions and the server will decide both the target URL as well as a suitable HTTP method.
+The use of actions in M2M scenarios takes away the technical coupling between the server and client. All the client needs to know is its payload and a action name (shared knowledge between server and client) - the rest is discovered at runtime by decoding the actions, fetching the HTTP method and encoding the payload as specified by the action type.
 
 Here is an example of a action for adding a new project to an issue tracker. It is, as you can see, not very different from a simple link:
 
@@ -191,6 +191,7 @@ Here is an example of a action for adding a new project to an issue tracker. It 
     "href": "http://issue-tracker.org/mason-demo/projects",
     "title": "Create new project",
     "schemaUrl": "http://issue-tracker.org/mason-demo/schemas/create-project"
+    // Default method is POST
   }
 }
 ```
