@@ -2,7 +2,7 @@ You can try a live example of Mason applied to a simple issue tracker service. J
 
 I strongly recommend you use the [[generic Mason client|Generic-Mason-browser]] which is a Windows program that handles all of the features in Mason - including actions, which means you can both browse the existing data as well as modify or delete it and add new stuff.
 
-The issue tracker is currently hosted by [cBrain](www.cbrain.com) and can be found here: http://mason-issue-tracker.cbrain.net/resource-common. Feel free to try it yourself.
+The issue tracker is currently hosted by [cBrain](http://www.cbrain.com) and can be found here: http://mason-issue-tracker.cbrain.net/resource-common. Feel free to try it yourself.
 
 Please note:
 
