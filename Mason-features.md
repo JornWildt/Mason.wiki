@@ -178,6 +178,19 @@ Each action can further more link to an external (or internal) JSON schema for d
 
 Some formats, like for instance HAL, do not have actions and rely on links only for describing targets of actions. This is in many cases enough for machine-to-machine communication where the client is hard coded with the knowledge of how to interact with such action URLs. The addition of actions does complicate matters slightly for clients, but in M2M scenarios there are not much difference between links and actions: all the client has to do extra is to assign the HTTP method dynamically and check for the action type.
 
+Here is an example of a action for adding a new project to an issue tracker:
+
+```json
+"@actions": {
+  "is:project-create": {
+    "type": "json",
+    "href": "http://issue-tracker.org/mason-demo/projects",
+    "title": "Create new project",
+    "schemaUrl": "http://issue-tracker.org/mason-demo/schemas/create-project"
+  }
+}
+```
+
 ## Error handling
 
 Mason reserves the element @error for error information:
