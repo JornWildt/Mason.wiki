@@ -89,6 +89,8 @@ Each entry in the @links object holds only one link. If more (alternative) links
 
 The use of the "alt" property is an attempt to solve one of the debatable features of [HAL](http://tools.ietf.org/html/draft-kelly-json-hal-06): links as either arrays or single objects. In HAL it is possible to represent links as either an array of links or a single link object. This has caused some debate because the client has to check for the type of the link element at runtime. With Mason's approach the client can safely decode links as objects, always, and if it is interested in alternate types of the link then it can check the "alt" property.
 
+If you want to read more about why links are good then try this: http://soabits.blogspot.dk/2013/12/selling-benefits-of-hypermedia.html
+
 ## Minimised responses
 
 Some of the Mason elements are only needed for client developers exploring the API - for instance the @meta element and "title" property of links. These elements can be removed by the server at runtime to reduce the size of the payload and thus save some bandwith.
@@ -174,11 +176,13 @@ There are four different kinds of actions:
 - JSON+Files actions for sending both JSON data and files in one request.
 - Binary actions for sending any kind of data.
 
-Each action can further more link to an external (or internal) JSON schema for definition of the action content. It can also supply a template with default values for the request. Both of these are useful for a generic client which may use them to generate a UI for exploring the service by client developers. These features are optional and can be removed in minimal responses.
+Each action can link to an external (or maybe internal) JSON schema for definition of the action content. It can also supply a template with default values for the request. Both of these are useful for a generic client which may use them to generate a UI for exploring the service by client developers. These features are optional and can be removed in minimal responses.
 
 Some formats, like for instance HAL, do not have actions and rely on links only for describing targets of actions. This is in many cases enough for machine-to-machine communication where the client is hard coded with the knowledge of how to interact with such action URLs. The addition of actions does complicate matters slightly for clients, but in M2M scenarios there are not much difference between links and actions: all the client has to do extra is to assign the HTTP method dynamically and check for the action type.
 
-Here is an example of a action for adding a new project to an issue tracker:
+The use of actions in M2M scenarios takes away the technical coupling between the server and client. All the client needs to know is its payload and how it is encoded in JSON (shared knowledge between server and client) - the rest is discovered at runtime by decoding the actions and the server will decide both the target URL as well as a suitable HTTP method.
+
+Here is an example of a action for adding a new project to an issue tracker. It is, as you can see, not very different from a simple link:
 
 ```json
 "@actions": {
