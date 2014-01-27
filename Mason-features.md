@@ -134,7 +134,7 @@ Curies are resolved to URIs by concatenation of the expanded URI and the referen
 
 ## Link templates
 
-Link templates declares templates for URLs in links. A link template can be expanded to a real URI based on one or more template variables (see [URI Templates](http://tools.ietf.org/html/rfc6570)):
+Link templates declares templates for URLs in links. A link template can be expanded to a real URI based on one or more template variables as described in [RFC 6570 - URI Templates](http://tools.ietf.org/html/rfc6570):
 
 ```json
 "@link-templates": {
@@ -160,6 +160,8 @@ Link templates declares templates for URLs in links. A link template can be expa
   }
 }
 ```
+
+The parameter list is optional, as it can be derived from the template syntax, and can be removed in minimal responses. The purpose of the parameter list is to guide client developers during the devlopment phase - the title and parameter descriptions are not intended for end users.
 
 ## Actions
 
