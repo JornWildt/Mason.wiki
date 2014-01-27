@@ -9,6 +9,7 @@ Please note:
 - The service and database is reset every 15 minutes.
 - There is a maximum of 10kb for file uploads.
 - It runs on SQLite and is not exactly blazing fast.
+- You *must* use the X-Http-Method-Override header for other HTTP methods than GET and POST.
 
 ## Service description
 
