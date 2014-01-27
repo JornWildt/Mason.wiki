@@ -165,7 +165,18 @@ The parameter list is optional, as it can be derived from the template syntax, a
 
 ## Actions
 
-TO BE DONE
+Actions are for handling the write side of an API. An action defines a target URI, the action type and the HTTP method. The action type is *not* the same as a media type although the media type can be inferred from the action.
+
+There are four different kinds of actions: 
+
+- Empty (void) actions with no payload - often used together with the DELETE HTTP method.
+- JSON actions for sending application/json data.
+- JSON+Files actions for sending both JSON data and files in one request.
+- Binary actions for sending any kind of data.
+
+Each action can further more link to an external (or internal) JSON schema for definition of the action content. It can also supply a template with default values for the request. Both of these are useful for a generic client which may use them to generate a UI for exploring the service by client developers. These features are optional and can be removed in minimal responses.
+
+Some formats, like for instance HAL, do not have actions and rely on links only for describing targets of actions. This is in many cases enough for machine-to-machine communication where the client is hard coded with the knowledge of how to interact with such action URLs. The addition of actions does complicate matters slightly for clients, but in M2M scenarios there are not much difference between links and actions: all the client has to do extra is to assign the HTTP method dynamically and check for the action type.
 
 ## Error handling
 
