@@ -15,3 +15,5 @@ Please note:
 The service manages issues, with file attachments, organized in projects. You can add, edit, delete both issues, attachments and projects.
 
 It also have a primitive query mechanism for issue searching - look for the link relation "issue-query" to find a link template for issue searching.
+
+So far there is no implementation of users and authorization.
