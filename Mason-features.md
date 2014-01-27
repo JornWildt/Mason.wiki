@@ -224,9 +224,9 @@ The action type JSON+Files defines an action that allows upload of binary data a
 
 This instructions the client to:
 
-- Encode the request as multipart/form-data.
-- Send the JSON data in the multipart file named "args".
-- Send the attachment as the multipart file named "attachment".
+- Encode the request as multipart/form-data (this is the standard for JSON+Files).
+- Send the JSON data in the multipart file named "args" (as specified by the "jsonFile" property).
+- Send the attachment as the multipart file named "attachment" (as specified in the "files" properties).
 
 ## Error handling
 
