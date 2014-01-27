@@ -1,11 +1,17 @@
 You can try a live example of Mason applied to a simple issue tracker service. Just point your browser to the "landing page" of the service and start exploring. Mason is designed to guide client developers with hints embedded in the responses using the @meta element, so the service should be relatively self explaining.
 
-I strongly recommend you use the [[generic Mason client|Generic-Mason-client-(Mason-browser)]] which is a Windows program that handles all of the features in Mason - including actions, which means you can both browse the existing data as well as modify or delete it and add new issues.
+I strongly recommend you use the [[generic Mason client|Generic-Mason-client-(Mason-browser)]] which is a Windows program that handles all of the features in Mason - including actions, which means you can both browse the existing data as well as modify or delete it and add new stuff.
 
-The issue tracker is currently hosted by [cBrain](www.cbrain.com) (thanks!) and can be found here: http://mason-issue-tracker.cbrain.net/resource-common
+The issue tracker is currently hosted by [cBrain](www.cbrain.com) and can be found here: http://mason-issue-tracker.cbrain.net/resource-common. Feel free to try it yourself.
 
 Please note:
 
 - The service and database is reset every 15 minutes.
 - There is a maximum of 10kb for file uploads.
-- It runs on SQLite and is not exactly fast.
+- It runs on SQLite and is not exactly blazing fast.
+
+## Service description
+
+The service manages issues, with file attachments, organized in projects. You can add, edit, delete both issues, attachments and projects.
+
+It also have a primitive query mechanism for issue searching - look for the link relation "issue-query" to find a link template for issue searching.
