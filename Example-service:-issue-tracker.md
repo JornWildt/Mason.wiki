@@ -1,6 +1,6 @@
 You can try a live example of Mason applied to a simple issue tracker service. Just point your browser to the "landing page" of the service and start exploring. Mason is designed to guide client developers with hints embedded in the responses using the @meta element, so the service should be relatively self explaining.
 
-I strongly recommend you use the [[generic Mason client|Generic-Mason-client-(Mason-browser)]] which is a Windows program that handles all of the features in Mason - including actions, which means you can both browse the existing data as well as modify or delete it and add new stuff.
+I strongly recommend you use the [[generic Mason client|Generic-Mason-browser]] which is a Windows program that handles all of the features in Mason - including actions, which means you can both browse the existing data as well as modify or delete it and add new stuff.
 
 The issue tracker is currently hosted by [cBrain](www.cbrain.com) and can be found here: http://mason-issue-tracker.cbrain.net/resource-common. Feel free to try it yourself.
 
