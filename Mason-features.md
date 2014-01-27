@@ -87,7 +87,7 @@ Each entry in the @links object holds only one link. If more (alternative) links
 }
 ```
 
-The use of the "alt" property is an attempt to solve one of the debatable features of [HAL](http://tools.ietf.org/html/draft-kelly-json-hal-06): links as either arrays or single objects. In HAL it is possible to represent links as either an array of links or a single link object. This has caused some debate because the client has to check for the type of the link element at runtime. With Mason's approach the client can safely decode links as objects, always, and if it is interested in alternate types of the link then it can check the "alt" property.
+The use of the "alt" property is an attempt to solve one of the debated features of [HAL](http://tools.ietf.org/html/draft-kelly-json-hal-06): links as either arrays or single objects. In HAL it is possible to represent links as either an array of links or a single link object. This has caused some debate because the client has to check for the type of the link element at runtime. With Mason's approach the client can safely decode links as objects, always, and if it is interested in alternate types of the link then it can check the "alt" property.
 
 If you want to read more about why links are good then try this: http://soabits.blogspot.dk/2013/12/selling-benefits-of-hypermedia.html
 
@@ -119,12 +119,18 @@ A namespace declaration couples a prefix ("is" in the above example) with a URI.
     }
   },
 
-  // Links
   "@links": {
+    // Curie link relation
     "is:attachments": {
       "href": "...",
       "title": "List of attachments"
     },
+    // Non standard link relation
+    "http://issue-tracker-reltypes.org/rels#attachments": {
+      "href": "...",
+      "title": "List of attachments"
+    },
+    // Standard, non curie, link relation
     "up": {
       "href": "...",
       "title": "Containing project"
@@ -195,6 +201,32 @@ Here is an example of a action for adding a new project to an issue tracker. It 
   }
 }
 ```
+
+The action type JSON+Files defines an action that allows upload of binary data as files together with a JSON payload. It may for instance look like this example:
+
+```json
+"@actions": {
+  "is:add-attachment": {
+    "type": "json+files",
+    "href": "http://issue-tracker.org/mason-demo/issues/1/attachments",
+    "title": "Add new attachment to issue",
+    "schemaUrl": "http://issue-tracker.org/mason-demo/schemas/create-attachment",
+    "jsonFile": "args",
+    "files": [
+      {
+        "name": "attachment",
+        "description": "Attachment for issue"
+      }
+    ]
+  }
+}
+```
+
+This instructions the client to:
+
+- Encode the request as multipart/form-data.
+- Send the JSON data in the multipart file named "args".
+- Send the attachment as the multipart file named "attachment".
 
 ## Error handling
 
