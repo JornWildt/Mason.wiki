@@ -1,3 +1,3 @@
 You can download a generic Mason client for exploring services built with Mason. The client is build using .NET 4.0 and WPF and has a Windows installer for download here: ...
 
-You can try out the client by browsing the [[example service|wiki/Example-service:-issue-tracker]]
+You can try out the client by browsing the [[example service|Example-service:-issue-tracker]]
