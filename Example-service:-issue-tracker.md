@@ -2,7 +2,7 @@ You can try a running example of Mason used to implement a simple issue tracker.
 
 Read more about the: [[generic client|Generic-Mason-client-(Mason-browser)]]
 
-The issue tracker is currently hosted by [cBrain](www.cbrain.com) (thanks!) and can be found here: ...
+The issue tracker is currently hosted by [cBrain](www.cbrain.com) (thanks!) and can be found here: http://mason-issue-tracker.cbrain.net/resource-common
 
 Please note:
 
