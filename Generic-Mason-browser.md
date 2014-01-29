@@ -4,4 +4,8 @@ With the client up and running you are ready to try out the [[example service|Ex
 
 Here are a few screen dumps from the Mason browser:
 
-![Mason browser screendump (main window)](https://raw.github.com/JornWildt/Mason/master/Documentation/Images/MasonExplorerScreendump.png)
+**Main window**
+![Mason browser screen dump (main window)](https://raw.github.com/JornWildt/Mason/master/Documentation/Images/MasonExplorerScreendump.png)
+
+**Action dialog**
+![Mason browser screen dump (action dialog)](https://raw.github.com/JornWildt/Mason/master/Documentation/Images/MasonExplorerScreendump-ActionDialog.png)
