@@ -9,7 +9,8 @@ If you are interested in updates to the specification then please sign up to the
 Mason reserves the character '@' as a prefix for Mason property names. The prefix character is not used for all Mason properties - only for those that co-exists with properties from the basic payload data, like for instance @meta, @links and @error which can be mixed with API data. Other property names like "template" or "parameters" are only used in contexts where it is not allowed to mix data in, so these properties does not use the '@' prefix.
 
 TO-DO
-- Define words like "client", "API", "resource", "user agent", "payload" and so on.
+- Include examples!
+- Define words like "client", "API", "resource", "response", "user agent", "payload", "root object" and so on. ("Mason document" might be a good candidate)
 - Clean up use of above words.
 - Is it "property", "object", "element" or something else when talking about a specific feature?
 
@@ -20,9 +21,28 @@ This is the complete list of reserved property names and their semantics.
 
 ### `@meta`
 
+The `@meta` property is OPTIONAL. Its value MUST be an object.
+
 The @meta object contains information targeted at the client developers exploring or debugging the API and as such it can safely be ignored in production.
 
-The intention of the @meta information is to document and highlight details about the API and as such it should be handled specially by a generic Mason browser. Mason does not define how it should be handled though - that is left to the implementation of the client.
+The intention of the @meta information is to document and highlight details about the API and as such it should be handled specially by a generic Mason browser. How the information should be highlighted depends on the client type and is not part of the specification.
+
+**Example**:
+
+```json
+"@meta": {
+    "@title": "Issue",
+    "@description": "This resource represents a single issue with its data and related actions.",
+    "@links": {
+        "terms-of-service": {
+            "href": "...",
+            "title": "Terms of service"
+        }
+    }
+}
+```
+
+The `@meta`property is OPTIONAL and can only be used in the root object. Clients can safely ignore the `@meta` property.
 
 #### `@title`
 Desccriptive title for the resource.
@@ -31,10 +51,22 @@ Desccriptive title for the resource.
 Description of the resource.
 
 #### `@links`
-Links to other information that is relevant for client developers.
+Links to other resources. For instance API documentation or terms of service.
 
 
 ### `@namespaces`
+
+The `@namespaces` property is OPTIONAL. Its value MUST be an object.
+
+**Example**:
+
+```json
+"@namespaces": {
+  "is": {
+    "name": "http://issue-tracker-reltypes.org/rels#"
+  }
+}
+```
 
 #### `<prefix>` (indexer)
 
@@ -42,6 +74,10 @@ Links to other information that is relevant for client developers.
 
 
 ### `@links`
+
+Links represents a relationship between the current resource and another resource. The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link in the Mason document.
+
+The @`links`property MUST always be a JSON object.
 
 #### `<rel-type>` (indexer)
 
@@ -121,3 +157,5 @@ This element
 #### `@links`
 
 #### `@time`
+
+
