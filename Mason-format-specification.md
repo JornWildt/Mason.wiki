@@ -12,6 +12,7 @@ TO-DO
 - Include examples!
 - Define words like "client", "API", "resource", "response", "user agent", "payload", "root object" and so on. ("Mason document" might be a good candidate)
 - Clean up use of above words.
+- About adding new properties (clients should ignore unknown properties)
 - Is it "property", "object", "element" or something else when talking about a specific feature?
 
 
@@ -75,9 +76,48 @@ The `@namespaces` property is OPTIONAL. Its value MUST be an object.
 
 ### `@links`
 
+The `@links` property is OPTIONAL. Its value MUST be an object.
+
 Links represents a relationship between the current resource and another resource. The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link in the Mason document.
 
-The @`links`property MUST always be a JSON object.
+**Example**:
+
+```json
+"@links": {
+  // Standard IANA link
+  "self": {
+    "href": "..."
+  },
+
+  // Non standard link identified by a curie
+  "is:contact": {
+    "href": "...",
+    "title": "Complete contact information in standard formats such as vCard and jCard"
+  },
+
+  // Non standard link identified by a complete URI
+  "http://issue-tracker-reltypes.org/rels#logo": {
+    "href": "...",
+    "title": "Image of the logo for this instance of issue tracker.",
+    "type": "image/png"
+  },
+
+  // Link with alternate URLs for other types
+  "is:contact": {
+    "href": "...",
+    "title": "Contact information as vCard",
+    "type": "text/vcard",
+    "alt": [
+      {
+        "href": "...",
+        "title": "Contact information as jCard",
+        "type": "application/vcard+json"
+      }
+    ]
+  }
+}
+```
+
 
 #### `<rel-type>` (indexer)
 
@@ -157,5 +197,4 @@ This element
 #### `@links`
 
 #### `@time`
-
 
