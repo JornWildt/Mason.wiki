@@ -44,13 +44,13 @@ The meta object can be extended with additional application specific properties 
 
 #### Properties
 
-**`@title`**
+##### `@title`
 This property is OPTIONAL and MUST be a string value if present. It contains a descriptive title.
 
-**`@description`**
+##### `@description`
 This property is OPTIONAL and MUST be a string value if present. It contains descriptive text.
 
-**`@links`**
+##### `@links`
 This property is OPTIONAL and MUST be an object with links if present. It defines links to other resources - for instance API documentation or terms of service.
 
 ### `@namespaces`
