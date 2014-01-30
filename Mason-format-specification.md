@@ -14,16 +14,19 @@ TO-DO
 - Clean up use of above words.
 - About adding new properties (clients should ignore unknown properties)
 - Is it "property", "object", "element" or something else when talking about a specific feature?
+- Define minimizing
 
 
 ## Reserved property names
 
 This is the complete list of reserved property names and their semantics.
 
-### `@meta`
-This property is OPTIONAL and MUST be an object value if present. It is not restricted to the root object and may occur in any nested data object.
 
-The meta object contains information targeted at the client developers exploring or debugging the API and as such it can safely be ignored in production. The intention of the meta information is to document and highlight details about the API but it is not restricted to this use.
+### `@meta`
+
+The `@meta` property is OPTIONAL and MUST be an object value if present. It is not restricted to the root object and may occur in any nested data object.
+
+The meta object contains information targeted at the client developers exploring or debugging the API. The intention of the meta information is to document and highlight details about the API but it is not restricted to this use.
 
 The meta object can be extended with additional application specific properties and thus Mason's meta properties must be prefixed with '@'.
 
@@ -42,6 +45,8 @@ The meta object can be extended with additional application specific properties 
 }
 ```
 
+The meta object can safely be removed in minimized representations. Clients can safely ignore it if present.
+
 #### Properties
 
 ##### `@title`
@@ -53,13 +58,16 @@ This property is OPTIONAL and MUST be a string value if present. It contains des
 ##### `@links`
 This property is OPTIONAL and MUST be an object with links if present. It defines links to other resources - for instance API documentation or terms of service.
 
+
 ### `@namespaces`
 
-The `@namespaces` property is OPTIONAL. Its value MUST be an object. It can only occur in the root object - Mason does not support nested namespace declarations.
+The `@namespaces` property is OPTIONAL and MUST be an object value if present. It can only occur in the root object since Mason does not support nested namespace declarations.
 
-The namespace object declares shorthand prefixes of URIs for link relations. Property names are used to define prefixes and property values must be objects defining the URI using the `name` property.
+The namespaces object contains a set of namespace objects indexed by their namespace prefix. Each namespace object defines the namespace URI using the property `name`.
 
-Namespaces are used to expand curies used in link relations (also link templates) and action names.
+Namespaces are used to expand curies in link relations, link templates and action names.
+
+The namespace object is not extendable and thus its property names need not be prefixed with '@'.
 
 **Example**:
 
@@ -71,20 +79,24 @@ Namespaces are used to expand curies used in link relations (also link templates
 }
 ```
 
-#### `<prefix>` (indexer)
- Its value MUST be a string.
+The namespace object must not be removed in minimized representations. Clients must respect the rules for managing namespaces and curies.
 
-#### `name`
+#### Properties
+
+##### `<prefix>` (indexer)
+Property names define namespace prefix.
+
+##### `name`
 This property is REQUIRED and MUST be a string value. It contains the URI for the namespace.
 
 
 ### `@links`
 
-The `@links` property is OPTIONAL and it MUST be an object value. It is not restricted to the root object and may occur in any nested API data object.
+The `@links` property is OPTIONAL and it MUST be an object value if present. It is not restricted to the root object and may occur in any nested data object.
 
 Links represents a relationship between one resource and another as described in [RFC 5988 Web Linking](http://tools.ietf.org/search/rfc5988). The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link in the Mason document.
 
-The `@links` property contains a set of link objects indexed by their relationship type. The relationship type can either be a simple predefined token from the [IANA relationship registry](http://www.iana.org/assignments/link-relations/link-relations.xhtml), a curie or a complete URI.
+The link object contains a set of link objects indexed by their relationship type. The relationship type can either be a simple predefined token from the [IANA relationship registry](http://www.iana.org/assignments/link-relations/link-relations.xhtml), a curie or a complete URI.
 
 A link object is not extendable and thus its property names need not be prefixed with '@'.
 
@@ -126,55 +138,83 @@ A link object is not extendable and thus its property names need not be prefixed
 }
 ```
 
-#### `<rel-type>` (indexer)
+The links object itself cannot be removed in minimized representations. Some of the link properties may although as described below.
+
+#### Properties 
+
+##### `<rel-type>` (indexer)
 Links are identified by their relationship type which is used as an indexer in the `@links` object.
 
-#### `href`
-This property is REQUIRED and MUST be a string value. 
+##### `href`
+This property is REQUIRED and MUST be a string value. It contains the target URI of the link.
 
-The `href` property of a link contains the target URI of the link.
+##### `title`
+This property is OPTIONAL and MUST be a string value if present. It can safely be removed in minimized representations.
 
-#### `title`
-This property is OPTIONAL and MUST be a string value if present.
+##### `type`
+This property is OPTIONAL and MUST be a string value if present. It contains the expected media type of the target resource.
 
-
-#### `type`
-
-This property is OPTIONAL and MUST be a string value if present.
-
-#### `alt`
-
+##### `alt`
 This property is OPTIONAL and MUST be an array of link objects if present.
 
 
 ### `@link-templates`
 
-This property is OPTIONAL and MUST be an object if present.
+The `@link-templates` property is OPTIONAL and MUST be an object if present. It is not restricted to the root object and may occur in any nested data object.
 
 The link-templates object contains a set of link-template objects indexed by their name.
 
 A link template object is not extendable and thus its property names need not be prefixed with '@'.
 
-#### `<name>` (indexer)
 
-#### `template`
+**Example:**
 
-#### `title`
+```json
+"@link-templates": {
+  "is:issue-query": {
+    "template": "http://.../issues-query?text={text}&severity={severity}&project={pid}",
+    "title": "Search for issues",
+    "description": "This is a simple search that do not check attachments.",
+    "parameters": [
+      {
+        "name": "text",
+        "description": "Substring search for text in title and description"
+      },
+      {
+        "name": "severity",
+        "description": "Issue severity (exact value, 1..5)"
+      },
+      {
+        "name": "pid",
+        "description": "Project ID"
+      }
+    ]
+  }
+}
+```
 
-#### `description`
+The link-templates object itself cannot be removed in minimized representations. Some of the link-template properties may although as described below.
 
-#### `parameters`
+#### Properties
 
-#### `parameters[].name`
+##### `<name>` (indexer)
 
-#### `parameters[].description`
+##### `template`
+
+##### `title`
+
+##### `description`
+
+##### `parameters`
+
+##### `parameters[].name`
+
+##### `parameters[].description`
 
 
 ### `@actions`
 
-The `@actions` property is OPTIONAL. Its value MUST be an object. It can occur any where in a Mason document.
-
-The `@actions` property contains a set of action objects indexed by their name.
+The `@actions` property is OPTIONAL and MUST be an object if present. It is not restricted to the root object and may occur in any nested data object.
 
 Action types
 - void
@@ -184,48 +224,78 @@ Action types
 
 An action object is not extendable and thus its property names need not be prefixed with '@'.
 
-#### `<name>` (indexer)
+**Example:**
 
-#### `type`
+```json
+"@actions": {
+  "is:project-create": {
+    "type": "json",
+    "href": "http://issue-tracker.org/mason-demo/projects",
+    "title": "Create new project",
+    "schemaUrl": "http://issue-tracker.org/mason-demo/schemas/create-project"
+  }
+}
+```
 
-#### `href`
+#### Properties
 
-#### `title`
+##### `<name>` (indexer)
 
-#### `description`
+##### `type`
 
-#### `schemaUrl`
+##### `href`
 
-#### `template`
+##### `title`
 
-#### `jsonFile`
+##### `description`
 
-#### `files`
+##### `schemaUrl`
 
-#### `files[].name`
+##### `template`
 
-#### `files[].description`
+##### `jsonFile`
+
+##### `files`
+
+##### `files[].name`
+
+##### `files[].description`
 
 
 ### `@error`
 
-The `@error` property is OPTIONAL. Its value MUST be an object. It can occur any where in a Mason document.
+The `@error` property is OPTIONAL and MUST be an object if present. It can only be present in the root object.
 
 The error object can be extended with additional application specific properties and thus the error properties must be prefixed with '@'.
 
-#### `@id`
+**Example:**
 
-#### `@message`
+```json
+"@error": {
+  "@id": "b2613385-a3b2-47b7-b336-a85ac405bc66",
+  "@message": "There was a problem with one or more input values.",
+  "@code": "INVALIDINPUT",
+  "@messages": [
+    "title should not be null, and empty string or consists only of white-space characters..\r\nParameternavn: title"
+  ]
+}
+```
 
-#### `@code`
+#### Properties
 
-#### `@messages`
+##### `@id`
 
-#### `@details`
+##### `@message`
 
-#### `@httpStatusCode`
+##### `@code`
 
-#### `@links`
+##### `@messages`
 
-#### `@time`
+##### `@details`
+
+##### `@httpStatusCode`
+
+##### `@links`
+
+##### `@time`
 
