@@ -49,13 +49,13 @@ The meta object can safely be removed in minimized representations. Clients can 
 
 #### Properties
 
-##### `@title`
+##### `@title` (optional)
 This property is OPTIONAL and MUST be a string value if present. It contains a descriptive title.
 
-##### `@description`
+##### `@description` (optional)
 This property is OPTIONAL and MUST be a string value if present. It contains descriptive text.
 
-##### `@links`
+##### `@links` (optional)
 This property is OPTIONAL and MUST be an object with links if present. It defines links to other resources - for instance API documentation or terms of service.
 
 
@@ -148,13 +148,13 @@ Links are identified by their relationship type which is used as an indexer in t
 ##### `href`
 This property is REQUIRED and MUST be a string value. It contains the target URI of the link.
 
-##### `title`
+##### `title` (optional)
 This property is OPTIONAL and MUST be a string value if present. It can safely be removed in minimized representations.
 
-##### `type`
+##### `type` (optional)
 This property is OPTIONAL and MUST be a string value if present. It contains the expected media type of the target resource.
 
-##### `alt`
+##### `alt` (optional)
 This property is OPTIONAL and MUST be an array of link objects if present.
 
 
@@ -201,15 +201,15 @@ The link-templates object itself cannot be removed in minimized representations.
 
 ##### `template`
 
-##### `title`
+##### `title` (optional)
 
-##### `description`
+##### `description` (optional)
 
-##### `parameters`
+##### `parameters` (optional)
 
 ##### `parameters[].name`
 
-##### `parameters[].description`
+##### `parameters[].description` (optional)
 
 
 ### `@actions`
@@ -245,21 +245,21 @@ An action object is not extendable and thus its property names need not be prefi
 
 ##### `href`
 
-##### `title`
+##### `title` (optional)
 
-##### `description`
+##### `description` (optional)
 
-##### `schemaUrl`
+##### `schemaUrl` (optional)
 
-##### `template`
+##### `template` (optional)
 
-##### `jsonFile`
+##### `jsonFile` (optional)
 
-##### `files`
+##### `files` (optional)
 
 ##### `files[].name`
 
-##### `files[].description`
+##### `files[].description` (optional)
 
 
 ### `@error`
@@ -283,19 +283,19 @@ The error object can be extended with additional application specific properties
 
 #### Properties
 
-##### `@id`
-
 ##### `@message`
 
-##### `@code`
+##### `@id` (optional)
 
-##### `@messages`
+##### `@code` (optional)
 
-##### `@details`
+##### `@messages` (optional)
 
-##### `@httpStatusCode`
+##### `@details` (optional)
 
-##### `@links`
+##### `@httpStatusCode` (optional)
 
-##### `@time`
+##### `@links` (optional)
+
+##### `@time` (optional)
 
