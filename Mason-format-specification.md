@@ -22,11 +22,13 @@ This is the complete list of reserved property names and their semantics.
 
 ### `@meta`
 
-The `@meta` property is OPTIONAL. Its value MUST be an object.
+The `@meta` property is OPTIONAL. Its value MUST be an object. It can occur any where in a Mason document.
 
-The @meta object contains information targeted at the client developers exploring or debugging the API and as such it can safely be ignored in production.
+The meta object contains information targeted at the client developers exploring or debugging the API and as such it can safely be ignored in production.
 
-The intention of the @meta information is to document and highlight details about the API and as such it should be handled specially by a generic Mason browser. How the information should be highlighted depends on the client type and is not part of the specification.
+The intention of the meta information is to document and highlight details about the API and as such it should be handled specially by a generic Mason browser. How the information should be highlighted depends on the client type and is not part of the specification.
+
+The meta object can be extended with additional application specific properties and thus the meta properties must be prefixed with '@'.
 
 **Example**:
 
@@ -57,7 +59,7 @@ Links to other resources. For instance API documentation or terms of service.
 
 ### `@namespaces`
 
-The `@namespaces` property is OPTIONAL. Its value MUST be an object.
+The `@namespaces` property is OPTIONAL. Its value MUST be an object. It can only occur in the root object - Mason does not support nested namespace declarations.
 
 **Example**:
 
@@ -76,11 +78,15 @@ The `@namespaces` property is OPTIONAL. Its value MUST be an object.
 
 ### `@links`
 
-The `@links` property is OPTIONAL. Its value MUST be an object.
+The `@links` property is OPTIONAL. Its value MUST be an object. It can occur any where in a Mason document.
 
-Links represents a relationship between the current resource and another resource. The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link in the Mason document.
+Links represents a relationship between one resource and another as described in [RFC 5988 Web Linking](http://tools.ietf.org/search/rfc5988). The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link in the Mason document.
 
-**Example**:
+The `@links` property contains a set of link objects indexed by their relationship type. The relationship type can either be a simple predefined token from the [IANA relationship registry](http://www.iana.org/assignments/link-relations/link-relations.xhtml), a curie or a complete URI.
+
+A link object is not extendable and thus its property names need not be prefixed with '@'.
+
+**Examples**:
 
 ```json
 "@links": {
@@ -118,19 +124,35 @@ Links represents a relationship between the current resource and another resourc
 }
 ```
 
-
 #### `<rel-type>` (indexer)
+Links are identified by their relationship type which is used as an indexer in the `@links` object.
 
 #### `href`
+The `href` property of a link contains the target URI of the link.
+
+This property is REQUIRED and MUST be a string value.
 
 #### `title`
+The `title`
+
+This property is OPTIONAL and MUST be a string value if present.
 
 #### `type`
 
+This property is OPTIONAL and MUST be a string value if present.
+
 #### `alt`
+
+This property is OPTIONAL and MUST be an array of link objects if present.
 
 
 ### `@link-templates`
+
+The `@link-templates` property is OPTIONAL. Its value MUST be an object. It can occur any where in a Mason document.
+
+The `@link-templates` property contains a set of link-template objects indexed by their name.
+
+A link template object is not extendable and thus its property names need not be prefixed with '@'.
 
 #### `<name>` (indexer)
 
@@ -149,11 +171,17 @@ Links represents a relationship between the current resource and another resourc
 
 ### `@actions`
 
+The `@actions` property is OPTIONAL. Its value MUST be an object. It can occur any where in a Mason document.
+
+The `@actions` property contains a set of action objects indexed by their name.
+
 Action types
 - void
 - json
 - json-files
 - file
+
+An action object is not extendable and thus its property names need not be prefixed with '@'.
 
 #### `<name>` (indexer)
 
@@ -180,7 +208,9 @@ Action types
 
 ### `@error`
 
-This element
+The `@error` property is OPTIONAL. Its value MUST be an object. It can occur any where in a Mason document.
+
+The error object can be extended with additional application specific properties and thus the error properties must be prefixed with '@'.
 
 #### `@id`
 
@@ -197,4 +227,5 @@ This element
 #### `@links`
 
 #### `@time`
+
 
