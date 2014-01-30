@@ -10,7 +10,7 @@ Mason reserves the character '@' as a prefix for Mason property names. The prefi
 
 TO-DO
 - Include examples!
-- Define words like "client", "API", "resource", "response", "user agent", "payload", "root object" and so on. ("Mason document" might be a good candidate)
+- Define words like "client", "API", "resource", "response", "user agent", "payload", "root object" and so on. ("Mason document" might be a good candidate), "API data object"
 - Clean up use of above words.
 - About adding new properties (clients should ignore unknown properties)
 - Is it "property", "object", "element" or something else when talking about a specific feature?
@@ -21,14 +21,11 @@ TO-DO
 This is the complete list of reserved property names and their semantics.
 
 ### `@meta`
+This property is OPTIONAL and MUST be an object value if present. It is not restricted to the root object and may occur in any nested data object.
 
-The `@meta` property is OPTIONAL. Its value MUST be an object. It can occur any where in a Mason document.
+The meta object contains information targeted at the client developers exploring or debugging the API and as such it can safely be ignored in production. The intention of the meta information is to document and highlight details about the API but it is not restricted to this use.
 
-The meta object contains information targeted at the client developers exploring or debugging the API and as such it can safely be ignored in production.
-
-The intention of the meta information is to document and highlight details about the API and as such it should be handled specially by a generic Mason browser. How the information should be highlighted depends on the client type and is not part of the specification.
-
-The meta object can be extended with additional application specific properties and thus the meta properties must be prefixed with '@'.
+The meta object can be extended with additional application specific properties and thus Mason's meta properties must be prefixed with '@'.
 
 **Example**:
 
@@ -45,21 +42,24 @@ The meta object can be extended with additional application specific properties 
 }
 ```
 
-The `@meta`property is OPTIONAL and can only be used in the root object. Clients can safely ignore the `@meta` property.
+#### Properties
 
-#### `@title`
-Desccriptive title for the resource.
+**`@title`**
+This property is OPTIONAL and MUST be a string value if present. It contains a descriptive title.
 
-#### `@description`
-Description of the resource.
+**`@description`**
+This property is OPTIONAL and MUST be a string value if present. It contains descriptive text.
 
-#### `@links`
-Links to other resources. For instance API documentation or terms of service.
-
+**`@links`**
+This property is OPTIONAL and MUST be an object with links if present. It defines links to other resources - for instance API documentation or terms of service.
 
 ### `@namespaces`
 
 The `@namespaces` property is OPTIONAL. Its value MUST be an object. It can only occur in the root object - Mason does not support nested namespace declarations.
+
+The namespace object declares shorthand prefixes of URIs for link relations. Property names are used to define prefixes and property values must be objects defining the URI using the `name` property.
+
+Namespaces are used to expand curies used in link relations (also link templates) and action names.
 
 **Example**:
 
@@ -72,13 +72,15 @@ The `@namespaces` property is OPTIONAL. Its value MUST be an object. It can only
 ```
 
 #### `<prefix>` (indexer)
+ Its value MUST be a string.
 
 #### `name`
+This property is REQUIRED and MUST be a string value. It contains the URI for the namespace.
 
 
 ### `@links`
 
-The `@links` property is OPTIONAL. Its value MUST be an object. It can occur any where in a Mason document.
+The `@links` property is OPTIONAL and it MUST be an object value. It is not restricted to the root object and may occur in any nested API data object.
 
 Links represents a relationship between one resource and another as described in [RFC 5988 Web Linking](http://tools.ietf.org/search/rfc5988). The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link in the Mason document.
 
@@ -128,14 +130,13 @@ A link object is not extendable and thus its property names need not be prefixed
 Links are identified by their relationship type which is used as an indexer in the `@links` object.
 
 #### `href`
+This property is REQUIRED and MUST be a string value. 
+
 The `href` property of a link contains the target URI of the link.
 
-This property is REQUIRED and MUST be a string value.
-
 #### `title`
-The `title`
-
 This property is OPTIONAL and MUST be a string value if present.
+
 
 #### `type`
 
@@ -148,9 +149,9 @@ This property is OPTIONAL and MUST be an array of link objects if present.
 
 ### `@link-templates`
 
-The `@link-templates` property is OPTIONAL. Its value MUST be an object. It can occur any where in a Mason document.
+This property is OPTIONAL and MUST be an object if present.
 
-The `@link-templates` property contains a set of link-template objects indexed by their name.
+The link-templates object contains a set of link-template objects indexed by their name.
 
 A link template object is not extendable and thus its property names need not be prefixed with '@'.
 
@@ -227,5 +228,4 @@ The error object can be extended with additional application specific properties
 #### `@links`
 
 #### `@time`
-
 
