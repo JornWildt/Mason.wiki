@@ -92,6 +92,8 @@ Links represents a relationship between one resource and another as described in
 
 The link object contains a set of link objects indexed by their relationship type. The relationship type can either be a simple predefined token from the [IANA relationship registry](http://www.iana.org/assignments/link-relations/link-relations.xhtml), a curie or a complete URI.
 
+One single link relation may have multiple links with different types. In this case the additional links are stored in the `alt` property as an array of additional link objects. The singular "top" link should be the link expected to be used most - the additional links can be seen as alternative links. This makes it simple for clients to access the most used link and if they are aware of possible alternatives then they can search the `alt` links for media type hints that fit their task at hand better.
+
 A link object is not extendable and thus its property names need not be prefixed with '@'.
 
 **Examples**:
@@ -132,7 +134,7 @@ A link object is not extendable and thus its property names need not be prefixed
 }
 ```
 
-The links object itself cannot be removed in minimized representations. Some of the link properties may although as described below.
+The links object itself cannot be removed in minimized representations. Some of the link properties may although be removed as described below.
 
 #### Properties 
 
@@ -187,7 +189,7 @@ A link template object is not extendable and thus its property names need not be
 }
 ```
 
-The link-templates object itself cannot be removed in minimized representations. Some of the link-template properties may although as described below.
+The link-templates object itself cannot be removed in minimized representations. Some of the link-template properties may although be removed as described below.
 
 #### Properties
 
@@ -210,11 +212,24 @@ The link-templates object itself cannot be removed in minimized representations.
 
 The `@actions` property is OPTIONAL and MUST be an object if present. It is not restricted to the root object and may occur in any nested data object.
 
-Action types
-- void
-- json
-- json-files
-- file
+Mason features a set of different action types with different payloads. It has "void" for actions with out a payload, typically used for DELETE operations, "json" for structured JSON data, "json+files" for upload of files plus structured JSON data and "any" for a payload of kind.
+
+#### Action types
+
+##### void
+Void actions are for use with HTTP methods that carries no payload - typically DELETE. Clients MUST respect the `href` and `method` properties when executing a void action and MUST NOT add any payload data to the action request. It should be noticed that other HTTP methods are relevant too - for instance issuing an empty POST.
+
+##### json
+JSON actions are for sending structured JSON data when performing an action. Clients MUST respect the `href` and `method` properties when executing a JSON action. The payload MUST be of type "application/json".
+
+The `template` property may contain any JSON value and the client is expected to use this template as the default value for its action request. **TODO**: MUST the client use the template or SHOULD the client use it? See GitHub issue #1.
+
+The `schemaUrl`property is a reference to a schema which the client may use to validate the JSON data or create default data from when no `template` property is present. The schema can be any kind of schema language for JSON objects and clients should check the content type of the schema resource before blindly assuming it is [JSON schema](http://json-schema.org/).
+
+##### json-files
+
+
+##### any
 
 An action object is not extendable and thus its property names need not be prefixed with '@'.
 
@@ -230,6 +245,8 @@ An action object is not extendable and thus its property names need not be prefi
   }
 }
 ```
+
+The actions object itself cannot be removed in minimized representations. Some of the action properties may although be removed as described below.
 
 #### Properties
 
@@ -274,6 +291,8 @@ The error object can be extended with additional application specific properties
   ]
 }
 ```
+
+The error object must not be removed in minimized representations.
 
 #### Properties
 
