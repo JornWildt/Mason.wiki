@@ -213,7 +213,7 @@ The link-templates object itself cannot be removed in minimized representations.
 
 The `@actions` property is OPTIONAL and MUST be an object if present. It is not restricted to the root object and may occur in any nested data object.
 
-Mason features a set of different action types with different payloads. It has "void" for actions with out a payload, typically used for DELETE operations, "json" for structured JSON data, "json+files" for upload of files plus structured JSON data and "any" for a payload of kind.
+Mason features a set of different action types with different payloads. It has "void" for actions without a payload, often used for DELETE operations, "json" for structured JSON data, "json+files" for upload of files plus structured JSON data and "any" for a payload of any media type.
 
 An action object is not extendable and thus its property names need not be prefixed with '@'.
 
@@ -222,12 +222,12 @@ The actions object itself cannot be removed in minimized representations. Some o
 
 #### Action types
 
-##### `void`
-Void actions are for use with HTTP methods that carries no payload - typically DELETE or POST (but not restricted to these). Clients MUST respect the `href` and `method` properties when executing a void action and MUST NOT add any payload data to the action request.
+##### Action type `void`
+Void actions are for use with HTTP methods that carries no payload - for instance DELETE or POST (but not restricted to these). Clients MUST respect the `href` and `method` properties when executing a void action and MUST NOT add any payload data to the action request.
 
-```json
 **Example:**
 
+```json
 "@actions": {
   "is:delete-issue": {
     "type": "void",
@@ -238,7 +238,7 @@ Void actions are for use with HTTP methods that carries no payload - typically D
 }
 ```
 
-##### `json`
+##### Action type `json`
 JSON actions are for sending structured JSON data when performing an action. Clients MUST respect the `href` and `method` properties when executing a JSON action. The payload MUST be of type "application/json".
 
 The `template` property may contain any JSON value and the client is expected to use this template as the default value for its action request. **TODO**: MUST the client use the template or SHOULD the client use it? See GitHub issue #1.
@@ -258,7 +258,7 @@ The `schemaUrl`property is a reference to a schema which the client may use to v
 }
 ```
 
-##### `json-files`
+##### Action type `json-files`
 
 **Example:**
 
@@ -280,7 +280,7 @@ The `schemaUrl`property is a reference to a schema which the client may use to v
 }
 ```
 
-##### `any`
+##### Action type `any`
 
 **Example:**
 
