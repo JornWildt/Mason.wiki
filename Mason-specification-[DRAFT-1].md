@@ -1,7 +1,5 @@
 **PLEASE DO NOT EDIT THIS AS IT WILL BE REPLACED FROM OTHER SOURCE**
 
-# Mason specification - DRAFT 1 (work in progress)
-
 Mason reserves the character '@' as a prefix for Mason property names. The prefix character is not used for all Mason properties - only for those that co-exists with properties from the basic payload data, like for instance @meta, @links and @error which can be mixed with API data. Other property names like "template" or "parameters" are only used in contexts where it is not allowed to mix data in, so these properties does not use the '@' prefix.
 
 TO-DO
