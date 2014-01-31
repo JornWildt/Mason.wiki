@@ -8,6 +8,7 @@ TO-DO
 - Clean up use of above words.
 - About adding new properties (clients should ignore unknown properties)
 - Is it "property", "object", "element" or something else when talking about a specific feature?
+- Discus what it means to embed links, link templates and actions in nested objects.
 - Define minimizing
 
 
@@ -142,7 +143,7 @@ The links object itself cannot be removed in minimized representations. Some of 
 Links are identified by their relationship type which is used as an indexer in the `@links` object.
 
 ##### `href`
-This property is REQUIRED and MUST be a string value. It contains the target URI of the link.
+This property is REQUIRED and MUST be a string value representing a valid URI. It contains the target URI of the link.
 
 ##### `title` (optional)
 This property is OPTIONAL and MUST be a string value if present. It can safely be removed in minimized representations.
@@ -151,7 +152,7 @@ This property is OPTIONAL and MUST be a string value if present. It can safely b
 This property is OPTIONAL and MUST be a string value if present. It contains the expected media type of the target resource.
 
 ##### `alt` (optional)
-This property is OPTIONAL and MUST be an array of link objects if present.
+This property is OPTIONAL and MUST be an array of link objects if present. It contains additional links for the same relation ship types. These links must have different `type` values.
 
 
 ### `@link-templates`
@@ -214,24 +215,35 @@ The `@actions` property is OPTIONAL and MUST be an object if present. It is not 
 
 Mason features a set of different action types with different payloads. It has "void" for actions with out a payload, typically used for DELETE operations, "json" for structured JSON data, "json+files" for upload of files plus structured JSON data and "any" for a payload of kind.
 
+An action object is not extendable and thus its property names need not be prefixed with '@'.
+
+The actions object itself cannot be removed in minimized representations. Some of the action properties may although be removed as described below.
+
+
 #### Action types
 
-##### void
-Void actions are for use with HTTP methods that carries no payload - typically DELETE. Clients MUST respect the `href` and `method` properties when executing a void action and MUST NOT add any payload data to the action request. It should be noticed that other HTTP methods are relevant too - for instance issuing an empty POST.
+##### `void`
+Void actions are for use with HTTP methods that carries no payload - typically DELETE or POST (but not restricted to these). Clients MUST respect the `href` and `method` properties when executing a void action and MUST NOT add any payload data to the action request.
 
-##### json
+```json
+**Example:**
+
+"@actions": {
+  "is:delete-issue": {
+    "type": "void",
+    "href": "...",
+    "method": "DELETE",
+    "title": "Delete issue"
+  }
+}
+```
+
+##### `json`
 JSON actions are for sending structured JSON data when performing an action. Clients MUST respect the `href` and `method` properties when executing a JSON action. The payload MUST be of type "application/json".
 
 The `template` property may contain any JSON value and the client is expected to use this template as the default value for its action request. **TODO**: MUST the client use the template or SHOULD the client use it? See GitHub issue #1.
 
 The `schemaUrl`property is a reference to a schema which the client may use to validate the JSON data or create default data from when no `template` property is present. The schema can be any kind of schema language for JSON objects and clients should check the content type of the schema resource before blindly assuming it is [JSON schema](http://json-schema.org/).
-
-##### json-files
-
-
-##### any
-
-An action object is not extendable and thus its property names need not be prefixed with '@'.
 
 **Example:**
 
@@ -239,22 +251,64 @@ An action object is not extendable and thus its property names need not be prefi
 "@actions": {
   "is:project-create": {
     "type": "json",
-    "href": "http://issue-tracker.org/mason-demo/projects",
+    "href": "...",
     "title": "Create new project",
     "schemaUrl": "http://issue-tracker.org/mason-demo/schemas/create-project"
   }
 }
 ```
 
-The actions object itself cannot be removed in minimized representations. Some of the action properties may although be removed as described below.
+##### `json-files`
+
+**Example:**
+
+```json
+"@actions": {
+  "is:add-issue": {
+    "type": "json+files",
+    "href": "...",
+    "title": "Add new issue to project with optional attachment",
+    "schemaUrl": "...",
+    "jsonFile": "args",
+    "files": [
+        {
+            "name": "attachment",
+            "description": "Attachment for issue"
+        }
+    ]
+  }
+}
+```
+
+##### `any`
+
+**Example:**
+
+```json
+"@actions": {
+  "is:update-attachment": {
+    "type": "any",
+    "href": "...",
+    "method": "PUT",
+    "title": "Update content of attachment."
+  }
+}
+```
 
 #### Properties
 
 ##### `<name>` (indexer)
 
 ##### `type`
+This property is REQUIRED and MUST be a string value of either `void`, `json`, `json+files` or `any`.
 
 ##### `href`
+This property is REQUIRED and MUST be a string value representing a valid URI. It defines the target of the action.
+
+##### `method` (optional)
+This property is OPTIONAL and MUST be a string value if present. It defines the HTTP method to use in the action.
+
+Default method is POST if no `method`is specified.
 
 ##### `title` (optional)
 
