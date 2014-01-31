@@ -253,7 +253,17 @@ The `schemaUrl`property is a reference to a schema which the client may use to v
     "type": "json",
     "href": "...",
     "title": "Create new project",
-    "schemaUrl": "http://issue-tracker.org/mason-demo/schemas/create-project"
+    "schemaUrl": "..."
+  },
+  "is:update-project": {
+    "type": "json",
+    "href": "...",
+    "title": "Update project details",
+    "template": {
+        "Code": "SHOP",
+        "Title": "Webshop",
+        "Description": "All issues related to the webshop."
+    }
   }
 }
 ```
