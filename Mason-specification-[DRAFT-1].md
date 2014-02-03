@@ -10,6 +10,7 @@ TO-DO
 - Is it "property", "object", "element" or something else when talking about a specific feature?
 - Discus what it means to embed links, link templates and actions in nested objects.
 - Define minimizing
+- Using relative URLs
 
 
 ## Reserved property names
@@ -19,7 +20,7 @@ This is the complete list of reserved property names and their semantics.
 
 ### `@meta`
 
-The `@meta` property is OPTIONAL and MUST be an object value if present. It is not restricted to the root object and may occur in any nested data object.
+The `@meta` property is OPTIONAL. If present it MUST be an object value. It is not restricted to the root object and may occur in any nested data object.
 
 The meta object contains information targeted at the client developers exploring or debugging the API. The intention of the meta information is to document and highlight details about the API but it is not restricted to this use.
 
@@ -45,18 +46,18 @@ The meta object can safely be removed in minimized representations. Clients can 
 #### Properties
 
 ##### `@title` (optional)
-This property is OPTIONAL and MUST be a string value if present. It contains a descriptive title.
+This property is OPTIONAL. If present it MUST be a string value. It contains a descriptive title.
 
 ##### `@description` (optional)
-This property is OPTIONAL and MUST be a string value if present. It contains descriptive text.
+This property is OPTIONAL. If present it MUST be a string value. It contains descriptive text.
 
 ##### `@links` (optional)
-This property is OPTIONAL and MUST be an object with links if present. It defines links to other resources - for instance API documentation or terms of service.
+This property is OPTIONAL. If present it MUST be an object with links. It defines links to other resources - for instance API documentation or terms of service.
 
 
 ### `@namespaces`
 
-The `@namespaces` property is OPTIONAL and MUST be an object value if present. It can only occur in the root object since Mason does not support nested namespace declarations.
+The `@namespaces` property is OPTIONAL. If present it MUST be an object value. It can only occur in the root object since Mason does not support nested namespace declarations.
 
 The namespaces object contains a set of namespace objects indexed by their namespace prefix. Each namespace object defines the namespace URI using the property `name`.
 
@@ -87,7 +88,7 @@ This property is REQUIRED and MUST be a string value. It contains the URI for th
 
 ### `@links`
 
-The `@links` property is OPTIONAL and it MUST be an object value if present. It is not restricted to the root object and may occur in any nested data object.
+The `@links` property is OPTIONAL. If present it MUST be an object value. It is not restricted to the root object and may occur in any nested data object.
 
 Links represents a relationship between one resource and another as described in [RFC 5988 Web Linking](http://tools.ietf.org/search/rfc5988). The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link in the Mason document.
 
@@ -146,18 +147,18 @@ Links are identified by their relationship type which is used as an indexer in t
 This property is REQUIRED and MUST be a string value representing a valid URI. It contains the target URI of the link.
 
 ##### `title` (optional)
-This property is OPTIONAL and MUST be a string value if present. It can safely be removed in minimized representations.
+This property is OPTIONAL. If present it MUST be a string value. It can safely be removed in minimized representations.
 
 ##### `type` (optional)
-This property is OPTIONAL and MUST be a string value if present. It contains the expected media type of the target resource.
+This property is OPTIONAL. If present it MUST be a string value. It contains the expected media type of the target resource.
 
 ##### `alt` (optional)
-This property is OPTIONAL and MUST be an array of link objects if present. It contains additional links for the same relation ship types. These links must have different `type` values.
+This property is OPTIONAL. If present it MUST be an array of link objects. It contains additional links for the same relation ship types. These links must have different `type` values.
 
 
 ### `@link-templates`
 
-The `@link-templates` property is OPTIONAL and MUST be an object if present. It is not restricted to the root object and may occur in any nested data object.
+The `@link-templates` property is OPTIONAL. If present it MUST be an object. It is not restricted to the root object and may occur in any nested data object.
 
 The link-templates object contains a set of link-template objects indexed by their name.
 
@@ -195,14 +196,18 @@ The link-templates object itself cannot be removed in minimized representations.
 #### Properties
 
 ##### `<name>` (indexer)
+Link-templates are identified by their name which is used as an indexer in the `@link-templates` object.
 
 ##### `template`
 
 ##### `title` (optional)
+It can safely be removed in minimized representations.
 
 ##### `description` (optional)
+It can safely be removed in minimized representations.
 
 ##### `parameters` (optional)
+It can safely be removed in minimized representations.
 
 ##### `parameters[].name`
 
@@ -211,19 +216,18 @@ The link-templates object itself cannot be removed in minimized representations.
 
 ### `@actions`
 
-The `@actions` property is OPTIONAL and MUST be an object if present. It is not restricted to the root object and may occur in any nested data object.
+The `@actions` property is OPTIONAL. If present it MUST be an object. It is not restricted to the root object and may occur in any nested data object.
 
-Mason features a set of different action types with different payloads. It has "void" for actions without a payload, often used for DELETE operations, "json" for structured JSON data, "json+files" for upload of files plus structured JSON data and "any" for a payload of any media type.
+Mason features a set of different action types with different payloads. It has "void" for actions without a payload, "json" for structured JSON data, "json+files" for upload of files plus structured JSON data and "any" for a payload of any media type.
 
 An action object is not extendable and thus its property names need not be prefixed with '@'.
 
 The actions object itself cannot be removed in minimized representations. Some of the action properties may although be removed as described below.
 
-
 #### Action types
 
 ##### Action type `void`
-Void actions are for use with HTTP methods that carries no payload - for instance DELETE or POST (but not restricted to these). Clients MUST respect the `href` and `method` properties when executing a void action and MUST NOT add any payload data to the action request.
+Void actions are for use with HTTP methods that carries no payload - for instance DELETE or POST (but not restricted to these).
 
 **Example:**
 
@@ -239,22 +243,24 @@ Void actions are for use with HTTP methods that carries no payload - for instanc
 ```
 
 ##### Action type `json`
-JSON actions are for sending structured JSON data when performing an action. Clients MUST respect the `href` and `method` properties when executing a JSON action. The payload MUST be of type "application/json".
+JSON actions are for sending structured JSON data when performing an action. The HTTP request MUST be of type "application/json".
 
 The `template` property may contain any JSON value and the client is expected to use this template as the default value for its action request. **TODO**: MUST the client use the template or SHOULD the client use it? See GitHub issue #1.
 
-The `schemaUrl`property is a reference to a schema which the client may use to validate the JSON data or create default data from when no `template` property is present. The schema can be any kind of schema language for JSON objects and clients should check the content type of the schema resource before blindly assuming it is [JSON schema](http://json-schema.org/).
+The `schemaUrl`property is a reference to a schema which the client may use to validate the JSON data before sending or create default data from when no `template` property is present. The schema may be [JSON-Schema](http://json-schema.org/) but can be any kind of schema language for JSON objects and clients should check the content type of the schema resource before blindly assuming it is JSON schema.
 
 **Example:**
 
 ```json
 "@actions": {
+  // JSON action with schema reference
   "is:project-create": {
     "type": "json",
     "href": "...",
     "title": "Create new project",
     "schemaUrl": "..."
   },
+  // JSON action with default template
   "is:update-project": {
     "type": "json",
     "href": "...",
@@ -269,8 +275,17 @@ The `schemaUrl`property is a reference to a schema which the client may use to v
 ```
 
 ##### Action type `json-files`
+JSON+Files actions are for sending binary files together with structured JSON data when performing an action. The HTTP request MUST be of type [`multipart/form-data`](http://www.ietf.org/rfc/rfc2388.txt).
 
-**Example:**
+The media type `multipart/form-data` is an efficient format for combining multiple files into one single message. It consists of parts where each part has a name and associate content type.
+
+With JSON+Files clients are expected to send a JSON document as a part of the message which name is defined by the `jsonFile` property. Additional files must be named according to the `name`property in the `files` array.
+
+The `schemaUrl` and `template` properties are interpreted in the same way as for plain "json" actions and applies to the JSON part of the multipart message.
+
+**Example**
+
+This example instructs the client to send the JSON document in the part `args` and one additional file in the part `attachment`.
 
 ```json
 "@actions": {
@@ -292,6 +307,8 @@ The `schemaUrl`property is a reference to a schema which the client may use to v
 
 ##### Action type `any`
 
+The action type `any` is a "catch all" for sending any kind of data in an action.
+
 **Example:**
 
 ```json
@@ -308,6 +325,7 @@ The `schemaUrl`property is a reference to a schema which the client may use to v
 #### Properties
 
 ##### `<name>` (indexer)
+Actions are identified by their name which is used as an indexer in the `@actions` object.
 
 ##### `type`
 This property is REQUIRED and MUST be a string value of either `void`, `json`, `json+files` or `any`.
@@ -316,30 +334,48 @@ This property is REQUIRED and MUST be a string value of either `void`, `json`, `
 This property is REQUIRED and MUST be a string value representing a valid URI. It defines the target of the action.
 
 ##### `method` (optional)
-This property is OPTIONAL and MUST be a string value if present. It defines the HTTP method to use in the action.
+This property is OPTIONAL. If present it MUST be a string value. It defines the HTTP method to use in the action.
 
 Default method is POST if no `method`is specified.
 
 ##### `title` (optional)
+This property is OPTIONAL. If present it MUST be a string value. It contains a short descriptive title for the action.
+
+This property can safely be removed in minimized representations.
 
 ##### `description` (optional)
+This property is OPTIONAL. If present it MUST be a string value. It contains some descriptive text for the action.
+
+This property can safely be removed in minimized representations.
 
 ##### `schemaUrl` (optional)
+This property is OPTIONAL. If present it MUST be a string value representing a valid URL. The URL must reference a schema for JSON objects.
 
 ##### `template` (optional)
+This property is OPTIONAL. If present it can be any JSON value.
 
 ##### `jsonFile` (optional)
+This property is OPTIONAL. If present it MUST be a string value. It defines the name of the part containing JSON data.
 
 ##### `files` (optional)
+This property is OPTIONAL. If present it MUST be an array of file definition objects as described below.
+
+#### Files
+
+Each entry in the `files` property has two properties as described below:
 
 ##### `files[].name`
+This property is REQUIRED and MUST be a string. It specifies the name of a multipart element for sending a file.
 
 ##### `files[].description` (optional)
+This property is OPTIONAL. If present it MUST be a string value.
+
+This property can safely be removed in minimized representations.
 
 
 ### `@error`
 
-The `@error` property is OPTIONAL and MUST be an object if present. It can only be present in the root object.
+The `@error` property is OPTIONAL. If present it MUST be an object. It can only be present in the root object.
 
 The error object can be extended with additional application specific properties and thus the error properties must be prefixed with '@'.
 
@@ -363,16 +399,22 @@ The error object must not be removed in minimized representations.
 ##### `@message`
 
 ##### `@id` (optional)
+This property is OPTIONAL. If present it MUST be a string value.
 
 ##### `@code` (optional)
+This property is OPTIONAL. If present it MUST be a string value.
 
 ##### `@messages` (optional)
+This property is OPTIONAL. If present it MUST be an array of strings.
 
 ##### `@details` (optional)
+This property is OPTIONAL. If present it MUST be a string value.
 
 ##### `@httpStatusCode` (optional)
+This property is OPTIONAL. If present it MUST be a an integer value.
 
 ##### `@links` (optional)
+This property is OPTIONAL. If present it MUST be an object adhering to the same rules as the top `@links` object.
 
 ##### `@time` (optional)
-
+This property is OPTIONAL. If present it MUST be a string value representing a date in **TODO** format?
