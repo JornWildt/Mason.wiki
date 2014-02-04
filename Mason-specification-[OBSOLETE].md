@@ -1,4 +1,7 @@
-**PLEASE DO NOT EDIT THIS AS IT WILL BE REPLACED FROM OTHER SOURCE**
+**The Mason specification has been moved to https://github.com/JornWildt/Mason/blob/master/Documentation/Mason-draft-1.md**
+
+The documentation below is kept for backup a few days or so.
+
 
 
 ## Introduction
