@@ -3,7 +3,6 @@
 Mason reserves the character '@' as a prefix for Mason property names. The prefix character is not used for all Mason properties - only for those that co-exists with properties from the basic payload data, like for instance @meta, @links and @error which can be mixed with API data. Other property names like "template" or "parameters" are only used in contexts where it is not allowed to mix data in, so these properties does not use the '@' prefix.
 
 TO-DO
-- Include examples!
 - Define words like "client", "API", "resource", "response", "user agent", "payload", "root object" and so on. ("Mason document" might be a good candidate), "API data object"
 - Clean up use of above words.
 - About adding new properties (clients should ignore unknown properties)
@@ -24,9 +23,9 @@ The `@meta` property is OPTIONAL. If present it MUST be an object value. It is n
 
 The meta object contains information targeted at the client developers exploring or debugging the API. The intention of the meta information is to document and highlight details about the API but it is not restricted to this use.
 
-The meta object can be extended with additional application specific properties and thus Mason's meta properties must be prefixed with '@'.
+The meta object can be extended with additional application specific properties and thus the standard Mason meta properties must be prefixed with '@'.
 
-**Example**:
+**Example usage of `@meta`**
 
 ```json
 "@meta": {
@@ -65,7 +64,7 @@ Namespaces are used to expand curies in link relations, link templates and actio
 
 The namespace object is not extendable and thus its property names need not be prefixed with '@'.
 
-**Example**:
+**Example usage of `@namespaces`**
 
 ```json
 "@namespaces": {
@@ -98,7 +97,7 @@ One single link relation may have multiple links with different types. In this c
 
 A link object is not extendable and thus its property names need not be prefixed with '@'.
 
-**Examples**:
+**Example usage of `@links`**
 
 ```json
 "@links": {
@@ -165,7 +164,7 @@ The link-templates object contains a set of link-template objects indexed by the
 A link template object is not extendable and thus its property names need not be prefixed with '@'.
 
 
-**Example:**
+**Example usage of `@link-templates`**
 
 ```json
 "@link-templates": {
@@ -229,7 +228,7 @@ The actions object itself cannot be removed in minimized representations. Some o
 ##### Action type `void`
 Void actions are for use with HTTP methods that carries no payload - for instance DELETE or POST (but not restricted to these).
 
-**Example:**
+**Example usage of `void` action**
 
 ```json
 "@actions": {
@@ -249,7 +248,7 @@ The `template` property may contain any JSON value and the client is expected to
 
 The `schemaUrl`property is a reference to a schema which the client may use to validate the JSON data before sending or create default data from when no `template` property is present. The schema may be [JSON-Schema](http://json-schema.org/) but can be any kind of schema language for JSON objects and clients should check the content type of the schema resource before blindly assuming it is JSON schema.
 
-**Example:**
+**Example usage of `json` action**
 
 ```json
 "@actions": {
@@ -283,7 +282,7 @@ With JSON+Files clients are expected to send a JSON document as a part of the me
 
 The `schemaUrl` and `template` properties are interpreted in the same way as for plain "json" actions and applies to the JSON part of the multipart message.
 
-**Example**
+**Example usage of `json+files` action**
 
 This example instructs the client to send the JSON document in the part `args` and one additional file in the part `attachment`.
 
@@ -309,7 +308,7 @@ This example instructs the client to send the JSON document in the part `args` a
 
 The action type `any` is a "catch all" for sending any kind of data in an action.
 
-**Example:**
+**Example usage of `any` action**
 
 ```json
 "@actions": {
@@ -355,20 +354,20 @@ This property is OPTIONAL. If present it MUST be a string value representing a v
 This property is OPTIONAL. If present it can be any JSON value.
 
 ##### `jsonFile` (optional)
-This property is OPTIONAL. If present it MUST be a string value. It defines the name of the part containing JSON data.
+This property is OPTIONAL. If present it MUST be a string value. It defines the name of the part containing JSON data when using JSON+Files actions.
 
 ##### `files` (optional)
 This property is OPTIONAL. If present it MUST be an array of file definition objects as described below.
 
 #### Files
 
-Each entry in the `files` property has two properties as described below:
+Each entry in the `files` property defines a file to be send in the multipart message when using JSON+Files actions.
 
 ##### `files[].name`
-This property is REQUIRED and MUST be a string. It specifies the name of a multipart element for sending a file.
+This property is REQUIRED and MUST be a string. It defines the name of the part for sending the file.
 
 ##### `files[].description` (optional)
-This property is OPTIONAL. If present it MUST be a string value.
+This property is OPTIONAL. If present it MUST be a string value. It contains descriptive text for the file.
 
 This property can safely be removed in minimized representations.
 
@@ -377,9 +376,11 @@ This property can safely be removed in minimized representations.
 
 The `@error` property is OPTIONAL. If present it MUST be an object. It can only be present in the root object.
 
-The error object can be extended with additional application specific properties and thus the error properties must be prefixed with '@'.
+The error object contains information on error conditions that has occured during the latest operation.
 
-**Example:**
+The error object can be extended with additional application specific properties and thus the standard Mason error properties must be prefixed with '@'.
+
+**Example usage of `@error`**
 
 ```json
 "@error": {
@@ -387,34 +388,34 @@ The error object can be extended with additional application specific properties
   "@message": "There was a problem with one or more input values.",
   "@code": "INVALIDINPUT",
   "@messages": [
-    "title should not be null, and empty string or consists only of white-space characters..\r\nParameternavn: title"
+    "title should not be empty or consist only of white-space characters. Parameternavn: title"
   ]
 }
 ```
 
-The error object must not be removed in minimized representations.
-
 #### Properties
 
 ##### `@message`
+This property is REQUIRED and MUST be a string value. It should be a human readable error message directed at the end users.
 
 ##### `@id` (optional)
-This property is OPTIONAL. If present it MUST be a string value.
+This property is OPTIONAL. If present it MUST be a string value. It should contain a unique identifier for later reference to the situation that resulted in a error condition (for instance when looking up a log entry).
 
 ##### `@code` (optional)
-This property is OPTIONAL. If present it MUST be a string value.
+This property is OPTIONAL. If present it MUST be a string value. It should contain a code describing the error condition in general. 
 
 ##### `@messages` (optional)
-This property is OPTIONAL. If present it MUST be an array of strings.
+This property is OPTIONAL. If present it MUST be an array of strings. It should contain an array of additional human readable error messages directed at the end user.
 
 ##### `@details` (optional)
-This property is OPTIONAL. If present it MUST be a string value.
+This property is OPTIONAL. If present it MUST be a string value. It should contain an extensive human readable message to the client developer.
 
 ##### `@httpStatusCode` (optional)
-This property is OPTIONAL. If present it MUST be a an integer value.
+This property is OPTIONAL. If present it MUST be a an integer value. It should contain the HTTP status code from the latest response.
 
 ##### `@links` (optional)
-This property is OPTIONAL. If present it MUST be an object adhering to the same rules as the top `@links` object.
+This property is OPTIONAL. If present it MUST be an object adhering to the same rules as the top `@links` object. It should contain links to resources that are relevant for the error condition. It can be links for both end users as well as client developers. A generic client won't know the difference but specific implementations can decide to use certain link relations for either of the audiences.
 
 ##### `@time` (optional)
-This property is OPTIONAL. If present it MUST be a string value representing a date in **TODO** format?
+This property is OPTIONAL. If present it MUST be a string value representing a date in the format defined by [RFC 3339](http://tools.ietf.org/html/rfc3339). Example: "1985-04-12T23:20:50.52Z". It should contain a timestamp of when the error condition occured.
+
