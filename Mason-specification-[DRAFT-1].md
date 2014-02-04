@@ -1,6 +1,14 @@
 **PLEASE DO NOT EDIT THIS AS IT WILL BE REPLACED FROM OTHER SOURCE**
 
-Mason reserves the character '@' as a prefix for Mason property names. The prefix character is not used for all Mason properties - only for those that co-exists with properties from the basic payload data, like for instance @meta, @links and @error which can be mixed with API data. Other property names like "template" or "parameters" are only used in contexts where it is not allowed to mix data in, so these properties does not use the '@' prefix.
+## Introduction
+
+Mason is a JSON format for adding hypermedia elements, standardized error handling and additional meta data to classic JSON data representations. It is a generic format and imposes very little restrictions on the data it is integrated with.
+
+> Note: The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED",  "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](http://tools.ietf.org/html/rfc2119).
+
+## Syntax
+
+Mason is based on JSON and follows as such all the syntax rules for valid JSON documents. Mason reserves the character '@' as a prefix for Mason property names. The prefix character is not used for all Mason properties, only for those that co-exists with properties from the underlying resource data - for instance '@meta' and '@actions'. Other property names like "template" and "parameters" are used only in contexts where it is not allowed to mix data in, so these properties do not use the '@' prefix.
 
 TO-DO
 - Include a top-level complete example in the introduction
@@ -142,7 +150,7 @@ The links object itself cannot be removed in minimized representations. Some of 
 #### Properties for `@links`
 
 ##### `<rel-type>` (property name)
-Property names define link relationship type.
+Property names define the link relationship type.
 
 ##### `href`
 This property is REQUIRED and MUST be a string value representing a valid URI. It contains the target URI of the link.
@@ -175,7 +183,7 @@ A link template object is not extendable and thus its property names need not be
   "is:issue-query": {
     "template": "http://.../issues-query?text={text}&severity={severity}&project={pid}",
     "title": "Search for issues",
-    "description": "This is a simple search that do not check attachments.",
+    "description": "This is a simple search that does not check attachments.",
     "parameters": [
       {
         "name": "text",
@@ -199,7 +207,7 @@ The link-templates object itself cannot be removed in minimized representations.
 #### Properties for `@link-templates`
 
 ##### `<name>` (property name)
-Property names define link template name.
+Property names define the link template name.
 
 ##### `template`
 This property is REQUIRED and MUST be a string value representing a valid URL template according to [RFC 6570](http://tools.ietf.org/html/rfc6570).
@@ -343,7 +351,7 @@ The action type `any` is a "catch all" for sending any kind of data in an action
 #### Properties for `@actions`
 
 ##### `<name>` (property name)
-Property names define action names.
+Property names define the action name.
 
 ##### `type`
 This property is REQUIRED and MUST be a string value of either `void`, `json`, `json+files` or `any`.
