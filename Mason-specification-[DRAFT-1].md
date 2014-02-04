@@ -3,8 +3,10 @@
 Mason reserves the character '@' as a prefix for Mason property names. The prefix character is not used for all Mason properties - only for those that co-exists with properties from the basic payload data, like for instance @meta, @links and @error which can be mixed with API data. Other property names like "template" or "parameters" are only used in contexts where it is not allowed to mix data in, so these properties does not use the '@' prefix.
 
 TO-DO
+- Include a top-level complete example in the introduction
 - Define words like "client", "API", "resource", "response", "user agent", "payload", "root object" and so on. ("Mason document" might be a good candidate), "API data object"
 - Clean up use of above words.
+- Define curies
 - About adding new properties (clients should ignore unknown properties)
 - Is it "property", "object", "element" or something else when talking about a specific feature?
 - Discus what it means to embed links, link templates and actions in nested objects.
@@ -19,9 +21,9 @@ This is the complete list of reserved property names and their semantics.
 
 ### `@meta`
 
-The `@meta` property is OPTIONAL. If present it MUST be an object value. It is not restricted to the root object and may occur in any nested data object.
+The `@meta` property is OPTIONAL. If present it MUST be an object value. It can only be present in the root object.
 
-The meta object contains information targeted at the client developers exploring or debugging the API. The intention of the meta information is to document and highlight details about the API but it is not restricted to this use.
+The meta object contains information targeted at client developers exploring or debugging the API. The intention of the meta information is to document and highlight details about the API but it is not restricted to this use.
 
 The meta object can be extended with additional application specific properties and thus the standard Mason meta properties must be prefixed with '@'.
 
@@ -42,7 +44,7 @@ The meta object can be extended with additional application specific properties 
 
 The meta object can safely be removed in minimized representations. Clients can safely ignore it if present.
 
-#### Properties
+#### Properties for `@meta`
 
 ##### `@title` (optional)
 This property is OPTIONAL. If present it MUST be a string value. It contains a descriptive title.
@@ -51,12 +53,12 @@ This property is OPTIONAL. If present it MUST be a string value. It contains a d
 This property is OPTIONAL. If present it MUST be a string value. It contains descriptive text.
 
 ##### `@links` (optional)
-This property is OPTIONAL. If present it MUST be an object with links. It defines links to other resources - for instance API documentation or terms of service.
+This property is OPTIONAL. If present it MUST be an object with links. It defines links to other resources that are relevant for client developers - for instance API documentation or terms of service.
 
 
 ### `@namespaces`
 
-The `@namespaces` property is OPTIONAL. If present it MUST be an object value. It can only occur in the root object since Mason does not support nested namespace declarations.
+The `@namespaces` property is OPTIONAL. If present it MUST be an object value. It can only occur in the root object (Mason does not support nested namespace declarations).
 
 The namespaces object contains a set of namespace objects indexed by their namespace prefix. Each namespace object defines the namespace URI using the property `name`.
 
@@ -76,9 +78,9 @@ The namespace object is not extendable and thus its property names need not be p
 
 The namespace object must not be removed in minimized representations. Clients must respect the rules for managing namespaces and curies.
 
-#### Properties
+#### Properties for `@namespaces`
 
-##### `<prefix>` (indexer)
+##### `<prefix>` (property name)
 Property names define namespace prefix.
 
 ##### `name`
@@ -137,16 +139,18 @@ A link object is not extendable and thus its property names need not be prefixed
 
 The links object itself cannot be removed in minimized representations. Some of the link properties may although be removed as described below.
 
-#### Properties 
+#### Properties for `@links`
 
-##### `<rel-type>` (indexer)
-Links are identified by their relationship type which is used as an indexer in the `@links` object.
+##### `<rel-type>` (property name)
+Property names define link relationship type.
 
 ##### `href`
 This property is REQUIRED and MUST be a string value representing a valid URI. It contains the target URI of the link.
 
 ##### `title` (optional)
-This property is OPTIONAL. If present it MUST be a string value. It can safely be removed in minimized representations.
+This property is OPTIONAL. If present it MUST be a string value. It contains a short descriptive title for the action.
+
+This property can safely be removed in minimized representations.
 
 ##### `type` (optional)
 This property is OPTIONAL. If present it MUST be a string value. It contains the expected media type of the target resource.
@@ -192,25 +196,40 @@ A link template object is not extendable and thus its property names need not be
 
 The link-templates object itself cannot be removed in minimized representations. Some of the link-template properties may although be removed as described below.
 
-#### Properties
+#### Properties for `@link-templates`
 
-##### `<name>` (indexer)
-Link-templates are identified by their name which is used as an indexer in the `@link-templates` object.
+##### `<name>` (property name)
+Property names define link template name.
 
 ##### `template`
+This property is REQUIRED and MUST be a string value representing a valid URL template according to [RFC 6570](http://tools.ietf.org/html/rfc6570).
 
 ##### `title` (optional)
-It can safely be removed in minimized representations.
+This property is OPTIONAL. If present it MUST be a string value. It contains a short descriptive title for the action.
+
+This property can safely be removed in minimized representations.
 
 ##### `description` (optional)
-It can safely be removed in minimized representations.
+This property is OPTIONAL. If present it MUST be a string value. It contains some descriptive text for the action.
+
+This property can safely be removed in minimized representations.
 
 ##### `parameters` (optional)
+This property is OPTIONAL. If present it MUST be an array of parameter definition objects as described below.
+
 It can safely be removed in minimized representations.
 
+#### Template parameters
+
+Each entry in the `parameters` property defines a parameter variable of the template.
+
 ##### `parameters[].name`
+This property is REQUIRED and MUST be a string. It defines the name of the parameter.
 
 ##### `parameters[].description` (optional)
+This property is OPTIONAL. If present it MUST be a string value. It contains descriptive text for the parameter.
+
+This property can safely be removed in minimized representations.
 
 
 ### `@actions`
@@ -321,10 +340,10 @@ The action type `any` is a "catch all" for sending any kind of data in an action
 }
 ```
 
-#### Properties
+#### Properties for `@actions`
 
-##### `<name>` (indexer)
-Actions are identified by their name which is used as an indexer in the `@actions` object.
+##### `<name>` (property name)
+Property names define action names.
 
 ##### `type`
 This property is REQUIRED and MUST be a string value of either `void`, `json`, `json+files` or `any`.
@@ -393,7 +412,7 @@ The error object can be extended with additional application specific properties
 }
 ```
 
-#### Properties
+#### Properties for `@error`
 
 ##### `@message`
 This property is REQUIRED and MUST be a string value. It should be a human readable error message directed at the end users.
