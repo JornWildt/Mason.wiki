@@ -7,7 +7,7 @@ Mason is a JSON format for adding hypermedia elements, standardized error handli
 
 > Note: The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED",  "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](http://tools.ietf.org/html/rfc2119).
 
-A Mason document is constructed by taking a "classic" JSON object and then merging hypermedia elements and other Mason features into it. Mason properties are prefixed with `@` to avoid collisions with existing property names. 
+A Mason document is constructed by taking a "classic" JSON object and then merging hypermedia elements and other Mason features into it. Mason properties are prefixed with `@` to avoid collisions with existing property names.
 
 Here is a simple example to introduce the format. It represents a single issue from an issue tracker application:
 
@@ -49,7 +49,7 @@ Here is a simple example to introduce the format. It represents a single issue f
 
 Mason is based on JSON and follows as such all the syntax rules for valid JSON documents. Mason reserves the character '@' as a prefix for Mason property names.
 
-The prefix character is not used for all Mason properties, only for those that co-exists with properties from the underlying resource data - for instance '@meta' and '@actions'. Other property names like "template" and "parameters" are used only in contexts where it is not allowed to mix data in, so these properties do not use the '@' prefix.
+The prefix character is not used for all Mason properties, only for those that co-exists with properties from the underlying resource data - for instance '@meta' and '@actions'. Other property names like "template" and "parameters" are used only in contexts where it is not allowed to mix data in so these properties do not use the '@' prefix.
 
 
 ## Curies
