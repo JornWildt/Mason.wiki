@@ -35,6 +35,8 @@ The simplest Mason element is probably the @meta element which conveys informati
 
 The @meta element may even contain links for the client developers - for instance to online documentation.
 
+Here is a live example: http://mason-issue-tracker.cbrain.net/resource-common
+
 ## Links
 
 The most well known hypermedia element is probably the link which represents a relationship between the current resource and another resource. The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link. In Mason we group all links in a single JSON object and uses the link relationship type as the indexer:
@@ -64,6 +66,8 @@ The most well known hypermedia element is probably the link which represents a r
   }
 }
 ```
+
+Here is a live example: http://mason-issue-tracker.cbrain.net/resource-common
 
 Each entry in the @links object holds only one link. If more (alternative) links are available for the same link relationship then these can be added as an array of link objects in the property "alt" of the original link object:
 
@@ -169,6 +173,8 @@ Link templates declares templates for URLs in links. A link template can be expa
 }
 ```
 
+Here is a live example: http://mason-issue-tracker.cbrain.net/resource-common
+
 The parameter list is optional, as it can be derived from the template syntax, and can be removed in minimal responses. The purpose of the parameter list is to guide client developers during the devlopment phase - the title and parameter descriptions are not intended for end users.
 
 ## Actions
@@ -202,6 +208,8 @@ Here is an example of a action for adding a new project to an issue tracker. It 
 }
 ```
 
+Here is a live example: http://mason-issue-tracker.cbrain.net/resource-common
+
 The action type JSON+Files defines an action that allows upload of binary data as files together with a JSON payload. It may for instance look like this example:
 
 ```json
@@ -227,6 +235,8 @@ This instructs the client to:
 - Encode the request as multipart/form-data (this is the standard for JSON+Files).
 - Send the JSON data in the multipart file named "args" (as specified by the "jsonFile" property).
 - Send the attachment as the multipart file named "attachment" (as specified in the "files" properties).
+
+Here is a live example: http://mason-issue-tracker.cbrain.net/projects/1
 
 ## Error handling
 
