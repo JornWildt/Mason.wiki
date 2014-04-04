@@ -151,7 +151,6 @@ Link templates declares templates for URLs in links. A link template can be expa
 ```json
 "@link-templates": {
   "is:issue-query": {
-    "name": "is:issue-query",
     "template": "http://issue-tracker.org/mason-demo/issues-query?text={text}&severity={severity}&project={pid}",
     "title": "Search for issues",
     "description": "This is a simple search that do not check attachments.",
