@@ -9,4 +9,4 @@ List of content
 * Examples
   * [Representing collections](https://github.com/JornWildt/Mason/wiki/Example:-Representing-collections)
 * [Format specification](https://github.com/JornWildt/Mason/wiki/Mason-format-specification)
-  * [DRAFT 1](https://github.com/JornWildt/Mason/wiki/Mason-specification-%5BDRAFT-1%5D)
+  * [DRAFT 1](https://github.com/JornWildt/Mason/blob/master/Documentation/Mason-draft-1.md)
