@@ -1,6 +1,6 @@
-The simplest possible Mason document is a JSON object with nothing but raw API data. Such a document is indistinguishable from a plain JSON object API response except for the HTTP header Content-Type which should be set to application/vnd.mason+json:
+The simplest possible Mason document is a JSON object with nothing but raw API data. Such a document is indistinguishable from a plain JSON object API response except for the HTTP header "Content-Type" which should be set to application/vnd.mason+json:
 
-```json
+```
 200 OK
 Content-Type:  application/vnd.mason+json
 
@@ -17,7 +17,7 @@ Content-Type:  application/vnd.mason+json
 
 The simplest Mason element is probably the @meta element which conveys information to the client developers (and only them, not the end users!). The @meta element has a @title and a @description property for the purpose of describing the response to the client developers:
 
-```json
+```
 {
   // Classic API data
   "ID": 1,
@@ -35,13 +35,13 @@ The simplest Mason element is probably the @meta element which conveys informati
 
 The @meta element may even contain links for the client developers - for instance to online documentation.
 
-Here is a live example: http://mason-issue-tracker.cbrain.net/resource-common
+Here is a live example: http://mason-issue-tracker.azurewebsites.net/resource-common
 
 ## Links
 
-The most well known hypermedia element is probably the link which represents a relationship between the current resource and another resource. The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link. In Mason we group all links in a single JSON object and uses the link relationship type as the indexer:
+The most well known hypermedia element is probably the link which represents a relationship between the current resource and another resource. The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link. In Mason we combine links and other hypermedia control elements into a single object and use the link relationship type as the indexer:
 
-```json
+```
 {
   // Classic API data
   "ID": 1,
@@ -56,7 +56,7 @@ The most well known hypermedia element is probably the link which represents a r
   },
 
   // Links
-  "@links": {
+  "@controls": {
     "self": {
       "href": "http://issue-tracker.org/mason-demo/issues/1"
     },
@@ -67,12 +67,12 @@ The most well known hypermedia element is probably the link which represents a r
 }
 ```
 
-Here is a live example: http://mason-issue-tracker.cbrain.net/resource-common
+Here is a live example: http://mason-issue-tracker.azurewebsites.net/resource-common
 
-Each entry in the @links object holds only one link. If more (alternative) links are available for the same link relationship then these can be added as an array of link objects in the property "alt" of the original link object:
+Each entry in the @controls object holds only one link. If more (alternative) links are available for the same link relationship then these can be added as an array of link objects in the property "alt" of the original link object:
 
-```json
-"@links": {
+```
+"@controls": {
   // Primary link for "contact"
   "contact": {
     "href": "...",
