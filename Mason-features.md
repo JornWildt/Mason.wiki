@@ -39,7 +39,7 @@ Here is a live example: http://mason-issue-tracker.azurewebsites.net/resource-co
 
 ## Links
 
-The most well known hypermedia element is probably the link which represents a relationship between the current resource and another resource. The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link. In Mason we combine links and other hypermedia control elements into a single object and use the link relationship type as the indexer:
+The most well known hypermedia element is probably the link which represents a relationship between the current resource and another resource. The relationship between the two resources is assigned a name (relationship type) which is used by the client to locate the link. In Mason we combine both links and other hypermedia control elements into a single object and use the link relationship type as the indexer:
 
 ```
 {
@@ -55,7 +55,7 @@ The most well known hypermedia element is probably the link which represents a r
     "@description": "This resource represents a single issue with its data and related actions."
   },
 
-  // Links
+  // Links - and other hypermedia control elements
   "@controls": {
     "self": {
       "href": "http://issue-tracker.org/mason-demo/issues/1"
@@ -95,17 +95,17 @@ The use of the "alt" property is an attempt to solve one of the debated features
 
 If you want to read more about why links are good then try this: http://soabits.blogspot.dk/2013/12/selling-benefits-of-hypermedia.html
 
-## Minimised responses
+## Minimized responses
 
-Some of the Mason elements are only needed for client developers exploring the API - for instance the @meta element and "title" property of links. These elements can be removed by the server at runtime to reduce the size of the payload and thus save some bandwith.
+Some of the Mason elements are only relevant for client developers exploring the API (for instance the @meta element). These elements can be removed by the server at runtime to reduce the size of the payload and thus save some bandwidth.
 
 The recommended way of instructing the server to return a minimal response is to pass the value "representation=minimal" in the "Prefer" header.
 
 ## Namespaces and curies
 
-Link relations are either simple well known names registered in the IANA link relation registry - or a URI (see http://tools.ietf.org/search/rfc5988#section-4.2). The use of URIs for additional link relations can cause some confusion because a link may have two URIs in it (the link relation and the target URI). To improve human readability of the format (and reduce the payload slightly) Mason introduces the concept of namespaces:
+Link relations (or rather "control names") are either simple well known names registered in the IANA link relation registry - or a URI (see http://tools.ietf.org/search/rfc5988#section-4.2). The use of URIs for additional link relations can cause some confusion because a link may have two URIs in it (the link relation and the target URI). To improve human readability of the format (and reduce the payload slightly) Mason introduces the concept of namespaces:
 
-```json
+```
 "@namespaces": {
   "is": {
     "name": "http://issue-tracker-reltypes.org/rels#"
@@ -115,7 +115,7 @@ Link relations are either simple well known names registered in the IANA link re
 
 A namespace declaration couples a prefix ("is" in the above example) with a URI. This prefix can then be used in link relations followed by a colon and a "reference" to create a so called Curie (see http://www.w3.org/TR/2009/CR-curie-20090116/):
 
-```json
+```
 {
   "@namespaces": {
     "is": {
@@ -123,7 +123,7 @@ A namespace declaration couples a prefix ("is" in the above example) with a URI.
     }
   },
 
-  "@links": {
+  "@controls": {
     // Curie link relation
     "is:attachments": {
       "href": "...",
@@ -241,7 +241,7 @@ Here is a live example: http://mason-issue-tracker.cbrain.net/projects/1
 
 Mason reserves the element @error for error information:
 
-```json
+```
 "@error": {
   "@id": "b2613385-a3b2-47b7-b336-a85ac405bc66",
   "@message": "There was a problem with one or more input values.",
