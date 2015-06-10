@@ -144,98 +144,49 @@ A namespace declaration couples a prefix ("is" in the above example) with a URI.
 
 Curies are resolved to URIs by concatenation of the expanded URI and the reference.
 
-## Link templates
+## Other hypermedia elements
 
-Link templates declares templates for URLs in links. A link template can be expanded to a real URI based on one or more template variables as described in [RFC 6570 - URI Templates](http://tools.ietf.org/html/rfc6570):
+Mason also supports more complex hypermedia elements such as templated links and actions (AKA "forms" for APIs).
 
-```json
-"@link-templates": {
+A link template can be expanded to a real URI based on one or more template variables as described in [RFC 6570 - URI Templates](http://tools.ietf.org/html/rfc6570).
+
+Here is an example showing how to represent a link template for querying an issue tracker:
+
+```
+"@controls": {
   "is:issue-query": {
-    "template": "http://issue-tracker.org/mason-demo/issues-query?text={text}&severity={severity}&project={pid}",
+    "href": "http://issue-tracker.org/mason-demo/issues-query?text={text}&severity={severity}&project={pid}",
+    "isHrefTemplate": true,
     "title": "Search for issues",
-    "description": "This is a simple search that do not check attachments.",
-    "parameters": [
-      {
-        "name": "text",
-        "description": "Substring search for text in title and description"
-      },
-      {
-        "name": "severity",
-        "description": "Issue severity (exact value, 1..5)"
-      },
-      {
-        "name": "pid",
-        "description": "Project ID"
-      }
-    ]
+    "description": "This is a simple search that do not check attachments."
   }
 }
 ```
 
-Here is a live example: http://mason-issue-tracker.cbrain.net/resource-common
+Here is a live example: http://mason-issue-tracker.azurewebsites.net/resource-common.
 
-The parameter list is optional, as it can be derived from the template syntax, and can be removed in minimal responses. The purpose of the parameter list is to guide client developers during the devlopment phase - the title and parameter descriptions are not intended for end users.
+More complex actions like for instance "Update issue X with values A,B,C" can also be declared in the control element.
+Here is one such example that instructs the client about how to update an issue from a issue tracker:
 
-## Actions
-
-Actions are for handling the write side of an API. An action defines a target URI, the action type and the HTTP method. The action type is *not* the same as a media type although the media type can be inferred from the action.
-
-There are four different kinds of actions: 
-
-- Empty (void) actions with no payload - often used together with the DELETE HTTP method.
-- JSON actions for sending application/json data.
-- JSON+Files actions for sending both JSON data and files in one request (using multipart/form-data).
-- Binary actions for sending any kind of data.
-
-Each action can link to an external (or perhaps internal) JSON schema for definition of the action payload. It can also supply a template with default values for the request. Both of these are useful for a generic client which may use them to generate a UI for exploring the service by client developers. These features are optional and can be removed in minimal responses.
-
-Some formats, like for instance HAL, do not have actions and rely on links for describing targets of actions. This is in many cases enough for machine-to-machine communication where the client is hard coded with the knowledge of how to interact with such action URLs. The addition of actions does complicate matters slightly for clients, but in M2M scenarios there are though not much difference between links and actions: all the client has to do extra is to assign the HTTP method dynamically and check for the action type.
-
-The use of actions in M2M scenarios takes away the technical coupling between the server and client. All the client needs to know is its payload and a action name (shared knowledge between server and client) - the rest is discovered at runtime by decoding the actions, fetching the HTTP method and encoding the payload as specified by the action type.
-
-Here is an example of a action for adding a new project to an issue tracker. It is, as you can see, not very different from a simple link:
-
-```json
-"@actions": {
-  "is:project-create": {
-    "type": "json",
-    "href": "http://issue-tracker.org/mason-demo/projects",
-    "title": "Create new project",
-    "schemaUrl": "http://issue-tracker.org/mason-demo/schemas/create-project"
-    // Default method is POST
+```
+"@controls": {
+  "is:issue-update": {
+    "title": "Update issue details",
+    "encoding": "json",
+    "href": "http://issue-tracker.org/mason-demo/issues/1",
+    "method": "POST",
+    "template": 
+    {
+        "Title": "Crash after payment",
+        "Description": "I have justed paid for two pairs of shoes - or rather I tried to. When I clicked 'Pay' all I got was a yellow error screen.",
+        "Severity": 3
+    }
   }
 }
 ```
 
-Here is a live example: http://mason-issue-tracker.cbrain.net/resource-common
+The control element above tells the client that 1) it should use JSON to encode the update data when sending it, 2) it should POST the data to the URL specificed by "href" and 3) it may use the data in "template" as default values for the update.
 
-The action type JSON+Files defines an action that allows upload of binary data as files together with a JSON payload. It may for instance look like this example:
-
-```json
-"@actions": {
-  "is:add-attachment": {
-    "type": "json+files",
-    "href": "http://issue-tracker.org/mason-demo/issues/1/attachments",
-    "title": "Add new attachment to issue",
-    "schemaUrl": "http://issue-tracker.org/mason-demo/schemas/create-attachment",
-    "jsonFile": "args",
-    "files": [
-      {
-        "name": "attachment",
-        "description": "Attachment for issue"
-      }
-    ]
-  }
-}
-```
-
-This instructs the client to:
-
-- Encode the request as multipart/form-data (this is the standard for JSON+Files).
-- Send the JSON data in the multipart file named "args" (as specified by the "jsonFile" property).
-- Send the attachment as the multipart file named "attachment" (as specified in the "files" properties).
-
-Here is a live example: http://mason-issue-tracker.cbrain.net/projects/1
 
 ## Error handling
 
